@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Lynn Truong: Vietnamese Copywriter & Content Strategist</title>
+  <title>Lynn Truong: Vietnamese Copywriter, Content Strategist & Meta Ads Specialist</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -429,6 +429,7 @@
     .skills .section-title { color: var(--light-text); }
 
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .skills-grid .skill-card:nth-child(7) { grid-column: 2; }
 
     .skill-card {
       padding: 32px;
@@ -556,6 +557,7 @@
       .hero-buttons { flex-direction: column; gap: 12px; }
       .hero-buttons .btn { text-align: center; }
       section > div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+      section > div[style*="repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -571,6 +573,7 @@
         <li><a href="best-practices.html" data-en="Best Practices" data-vi="Best Practices">Best Practices</a></li>
         <li><a href="narratives.html" data-en="Narratives" data-vi="Narratives">Narratives</a></li>
         <li><a href="viet-ads.html" data-en="Viết Ads" data-vi="Viết Ads">Viết Ads</a></li>
+        <li><a href="#services" data-en="Services" data-vi="Dịch Vụ">Services</a></li>
         <li><a href="#skills" data-en="Skills" data-vi="Kỹ Năng">Skills</a></li>
         <li><a href="#contact" data-en="Contact" data-vi="Liên Hệ">Contact</a></li>
       </ul>
@@ -591,6 +594,7 @@
     <a href="best-practices.html" data-en="Best Practices" data-vi="Best Practices">Best Practices</a>
     <a href="narratives.html" data-en="Narratives" data-vi="Narratives">Narratives</a>
     <a href="viet-ads.html" data-en="Viết Ads" data-vi="Viết Ads">Viết Ads</a>
+    <a href="#services" onclick="closeMenu()" data-en="Services" data-vi="Dịch Vụ">Services</a>
     <a href="#skills" onclick="closeMenu()" data-en="Skills" data-vi="Kỹ Năng">Skills</a>
     <a href="#contact" onclick="closeMenu()" data-en="Contact" data-vi="Liên Hệ">Contact</a>
   </div>
@@ -600,12 +604,12 @@
 
   <!-- HERO -->
   <section class="hero">
-    <p class="hero-eyebrow" data-en="Vietnamese Copywriter & Content Strategist" data-vi="Chuyên Viết Content & Chiến Lược Nội Dung Tiếng Việt">Vietnamese Copywriter & Content Strategist</p>
+    <p class="hero-eyebrow" data-en="Vietnamese Copywriter, Content Strategist & Meta Ads Specialist" data-vi="Chuyên Viết Content, Chiến Lược Nội Dung & Quảng Cáo Meta">Vietnamese Copywriter, Content Strategist & Meta Ads Specialist</p>
     <h1>
       <span data-en="Words that move<br><em>Vietnamese</em> people." data-vi="Những câu chữ chạm<br>đến trái tim <em>người Việt.</em>">Words that move<br><em>Vietnamese</em> people.</span>
     </h1>
-    <p class="hero-sub" data-en="I write copy that feels local, sounds human, and sells. In Vietnamese and English. 20+ years working across markets, brands, and cultures. Based in Singapore." data-vi="Mình viết content nghe thuần Việt, gần gũi, và có sức bán. Bằng tiếng Việt lẫn tiếng Anh. Hơn 20 năm làm việc với thị trường, thương hiệu và văn hoá khác nhau. Đang sống và làm việc tại Singapore.">
-      I write copy that feels local, sounds human, and sells. In Vietnamese and English. 20+ years working across markets, brands, and cultures. Based in Singapore.
+    <p class="hero-sub" data-en="I write copy that feels local, sounds human, and sells. In Vietnamese and English. I also manage Meta ad accounts and read the performance data behind them, after 5 years inside Meta's ecosystem. 20+ years across markets, brands, and cultures. Based in Singapore." data-vi="Mình viết content nghe thuần Việt, gần gũi, và có sức bán. Bằng tiếng Việt lẫn tiếng Anh. Mình cũng quản lý tài khoản quảng cáo Meta và đọc hiểu số liệu hiệu quả đằng sau, sau 5 năm làm việc trong hệ sinh thái Meta. Hơn 20 năm với thị trường, thương hiệu và văn hoá khác nhau. Đang sống và làm việc tại Singapore.">
+      I write copy that feels local, sounds human, and sells. In Vietnamese and English. I also manage Meta ad accounts and read the performance data behind them, after 5 years inside Meta's ecosystem. 20+ years across markets, brands, and cultures. Based in Singapore.
     </p>
     <div class="hero-tags">
       <span class="tag active" data-en="Vietnamese Copy" data-vi="Viết Content Tiếng Việt">Vietnamese Copy</span>
@@ -613,6 +617,8 @@
       <span class="tag" data-en="Brand Voice" data-vi="Giọng Điệu Thương Hiệu">Brand Voice</span>
       <span class="tag" data-en="Campaign Copy" data-vi="Content Chiến Dịch">Campaign Copy</span>
       <span class="tag" data-en="Content Strategy" data-vi="Chiến Lược Nội Dung">Content Strategy</span>
+      <span class="tag active" data-en="Meta Platform Specialist" data-vi="Chuyên Gia Nền Tảng Meta">Meta Platform Specialist</span>
+      <span class="tag" data-en="Performance Analysis" data-vi="Phân Tích Hiệu Quả">Performance Analysis</span>
       <span class="tag" data-en="AI-Enhanced Writing" data-vi="Viết Hỗ Trợ AI">AI-Enhanced Writing</span>
     </div>
     <div class="hero-buttons" style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -635,8 +641,8 @@
         <p data-en="I don't just translate. I <strong>transcreate</strong>. Finding the Vietnamese way to say something that lands with the same emotional weight as the original. I understand the tones, the generational nuances, the Gen Z slang, and the cultural references that make copy feel native." data-vi="Mình không chỉ dịch. Mình <strong>chuyển ngữ sáng tạo</strong>. Tìm cách nói tiếng Việt sao cho người đọc cảm nhận đúng cái hồn của bản gốc. Mình hiểu sắc thái từng vùng miền, ngôn ngữ Gen Z, và những điểm chạm văn hoá khiến content nghe thật, nghe Việt.">
           I don't just translate. I <strong>transcreate</strong>. Finding the Vietnamese way to say something that lands with the same emotional weight as the original. I understand the tones, the generational nuances, the Gen Z slang, and the cultural references that make copy feel native.
         </p>
-        <p data-en="Most recently I've been building content frameworks at TDCX, working directly within <strong>Meta's brand ecosystem</strong> and training AI models to recognize content quality. So I understand both the human and machine side of what makes copy work." data-vi="Gần đây nhất, mình đang xây dựng các framework nội dung tại TDCX, làm việc trực tiếp trong <strong>hệ sinh thái thương hiệu Meta</strong> và huấn luyện AI nhận diện chất lượng content. Nên mình hiểu cả hai phía: con người lẫn máy móc đều cần gì từ một bài viết tốt.">
-          Most recently I've been building content frameworks at TDCX, working directly within <strong>Meta's brand ecosystem</strong> and training AI models to recognize content quality. So I understand both the human and machine side of what makes copy work.
+        <p data-en="For 5 years I built content frameworks at TDCX, working directly within <strong>Meta's brand ecosystem</strong> and training AI models to recognize content quality. So I understand both the human and machine side of what makes copy work." data-vi="Suốt 5 năm, mình xây dựng các framework nội dung tại TDCX, làm việc trực tiếp trong <strong>hệ sinh thái thương hiệu Meta</strong> và huấn luyện AI nhận diện chất lượng content. Nên mình hiểu cả hai phía: con người lẫn máy móc đều cần gì từ một bài viết tốt.">
+          For 5 years I built content frameworks at TDCX, working directly within <strong>Meta's brand ecosystem</strong> and training AI models to recognize content quality. So I understand both the human and machine side of what makes copy work.
         </p>
       </div>
       <div class="about-stats">
@@ -670,19 +676,19 @@
         <div class="work-card-visual work-visual-colien">
           <div class="visual-text">
             <span data-en="Brand Tagline" data-vi="Tagline Thương Hiệu">Brand Tagline</span>
-            "Cô Liên đây!<br>An Tâm Con Hỉ!"
+            "Có Liền!<br>An Tâm Con Hỉ!"
           </div>
         </div>
         <div class="work-card-content">
           <div class="work-tag" data-en="Web Copy · Brand Voice · Vietnamese" data-vi="Web Copy · Giọng Thương Hiệu · Tiếng Việt">Web Copy · Brand Voice · Vietnamese</div>
           <div class="work-title">Cô Liên Beef Shop</div>
-          <div class="work-desc" data-en="Full website copy for a 30-year-old family beef business in Đà Nẵng expanding online. The brief: make a street-market brand feel trustworthy, warm, and premium. Without losing its soul. Bilingual (VI/EN)." data-vi="Viết toàn bộ nội dung website cho thương hiệu thịt bò gia đình 30 năm tuổi ở Đà Nẵng, mở rộng ra kênh online. Yêu cầu: giữ cái chất chợ truyền thống nhưng vẫn ấm áp, đáng tin và có hơi hướng premium. Song ngữ VI/EN.">
-            Full website copy for a 30-year-old family beef business in Đà Nẵng expanding online. The brief: make a street-market brand feel trustworthy, warm, and premium. Without losing its soul. Bilingual (VI/EN).
+          <div class="work-desc" data-en="Full website copy for a family beef business in Đà Nẵng running since 1990 expanding online. The brief: make a street-market brand feel trustworthy, warm, and premium. Without losing its soul. Bilingual (VI/EN)." data-vi="Viết toàn bộ nội dung website cho thương hiệu thịt bò gia đình ở Đà Nẵng, gầy dựng từ 1990, mở rộng ra kênh online. Yêu cầu: giữ cái chất chợ truyền thống nhưng vẫn ấm áp, đáng tin và có hơi hướng premium. Song ngữ VI/EN.">
+            Full website copy for a family beef business in Đà Nẵng running since 1990 expanding online. The brief: make a street-market brand feel trustworthy, warm, and premium. Without losing its soul. Bilingual (VI/EN).
           </div>
           <div class="copy-sample">
             <div class="copy-sample-label" data-en="Homepage Hero" data-vi="Hero Trang Chủ">Homepage Hero</div>
-            <p>"Cô Liên đây! An Tâm Con Hỉ!"</p>
-            <p class="translation" data-en='"Cô Liên: you can trust me, child." A tagline that carries 30 years of family reputation in six words.' data-vi='"Cô Liên: yên tâm đi con!" Một tagline gói gọn 30 năm uy tín gia đình chỉ trong sáu chữ.'>"Cô Liên: you can trust me, child." A tagline that carries 30 years of family reputation in six words.</p>
+            <p>"Có Liền! An Tâm Con Hỉ!"</p>
+            <p class="translation" data-en='"Always Fresh. Always Trusted." Có Liền sounds exactly like Cô Liên, so the shop name itself is the promise. 35 years of family reputation in six words.' data-vi='"Có Liền!" nghe y hệt "Cô Liên". Tên quán chính là lời hứa. 35 năm uy tín gia đình gói gọn trong sáu chữ.'>"Always Fresh. Always Trusted." Có Liền sounds exactly like Cô Liên, so the shop name itself is the promise. 35 years of family reputation in six words.</p>
           </div>
           <div class="copy-sample">
             <div class="copy-sample-label" data-en="Product Copy. Khô Bò" data-vi="Copy Sản Phẩm. Khô Bò">Product Copy. Khô Bò</div>
@@ -738,9 +744,9 @@
         </div>
         <div class="work-card-content">
           <div class="work-tag" data-en="Social Copy · Facebook Reels · Vietnamese" data-vi="Social Copy · Facebook Reels · Tiếng Việt">Social Copy · Facebook Reels · Vietnamese</div>
-          <div class="work-title" data-en="Cô Liên: Social Media Growth" data-vi="Cô Liên: Tăng Trưởng Mạng Xã Hội">Cô Liên: Social Media Growth</div>
-          <div class="work-desc" data-en="Wrote and managed Facebook Reel copy for Cô Liên Beef Shop: growing organic reach from 2,379 to 76,946 in just over a year. Copy strategy focused on nostalgia, local pride, and food culture triggers that resonate with Vietnamese audiences." data-vi="Viết và quản lý caption Facebook Reels cho Cô Liên Beef Shop: tăng lượt tiếp cận tự nhiên từ 2.379 lên 76.946 chỉ trong hơn một năm. Chiến lược content khai thác cảm giác hoài niệm, tự hào địa phương và văn hoá ẩm thực. Những gì người Việt không thể scroll qua.">
-            Wrote and managed Facebook Reel copy for Cô Liên Beef Shop: growing organic reach from 2,379 to 76,946 in just over a year.
+          <div class="work-title" data-en="Chả Bò Cô Liên: Social Media Growth" data-vi="Chả Bò Cô Liên: Tăng Trưởng Mạng Xã Hội">Chả Bò Cô Liên: Social Media Growth</div>
+          <div class="work-desc" data-en="Wrote and managed Facebook Reel copy for Chả Bò Cô Liên: growing organic reach from 2,379 to 76,946 in just over a year. Copy strategy focused on nostalgia, local pride, and food culture triggers that resonate with Vietnamese audiences." data-vi="Viết và quản lý caption Facebook Reels cho Chả Bò Cô Liên: tăng lượt tiếp cận tự nhiên từ 2.379 lên 76.946 chỉ trong hơn một năm. Chiến lược content khai thác cảm giác hoài niệm, tự hào địa phương và văn hoá ẩm thực. Những gì người Việt không thể scroll qua.">
+            Wrote and managed Facebook Reel copy for Chả Bò Cô Liên: growing organic reach from 2,379 to 76,946 in just over a year.
           </div>
           <div class="copy-sample">
             <div class="copy-sample-label" data-en="Best Performing Caption (76K reach)" data-vi="Caption Hiệu Quả Nhất (76K lượt)">Best Performing Caption (76K reach)</div>
@@ -761,8 +767,8 @@
         <div class="work-card-content">
           <div class="work-tag" data-en="Content Strategy · Campaign Copy · Vietnamese Market" data-vi="Chiến Lược · Copy Chiến Dịch · Thị Trường Việt">Content Strategy · Campaign Copy · Vietnamese Market</div>
           <div class="work-title" data-en="Meta Advertiser Content (TDCX)" data-vi="Nội Dung Nhà Quảng Cáo Meta (TDCX)">Meta Advertiser Content (TDCX)</div>
-          <div class="work-desc" data-en="4 years developing content optimization strategies and copy frameworks for Vietnamese advertisers on Meta platforms. F&B, e-commerce, and finance. Built content modeling systems now used to train AI quality evaluation." data-vi="4 năm xây dựng chiến lược tối ưu nội dung và framework viết content cho các nhà quảng cáo Việt trên nền tảng Meta. F&B, thương mại điện tử và tài chính. Đã xây hệ thống mô hình hoá nội dung, nay được dùng để huấn luyện AI đánh giá chất lượng.">
-            4 years developing content optimization strategies and copy frameworks for Vietnamese advertisers on Meta platforms.
+          <div class="work-desc" data-en="4 years as the account lead developing content optimization strategies and copy frameworks for Vietnamese advertisers on Meta platforms. F&B, e-commerce, and finance. Built content modeling systems now used to train AI quality evaluation." data-vi="4 năm làm account lead, xây dựng chiến lược tối ưu nội dung và framework viết content cho các nhà quảng cáo Việt trên nền tảng Meta. F&B, thương mại điện tử và tài chính. Đã xây hệ thống mô hình hoá nội dung, nay được dùng để huấn luyện AI đánh giá chất lượng.">
+            4 years as the account lead developing content optimization strategies and copy frameworks for Vietnamese advertisers on Meta platforms.
           </div>
           <div class="copy-sample">
             <div class="copy-sample-label" data-en="Insight" data-vi="Nhận Định">Insight</div>
@@ -776,6 +782,36 @@
           </div>
         </div>
       </div>
+
+      <a href="viet-ads.html" style="text-decoration:none; color:inherit; display:block;">
+      <div class="work-card">
+        <div class="work-card-visual" style="background: linear-gradient(135deg, #2A1A0E 0%, #4A3520 100%); flex-direction: column; gap: 14px;">
+          <div class="visual-text" style="font-size:1.2rem;">
+            <span data-en="Community" data-vi="Cộng Đồng">Community</span>
+            "The eye remembers<br>what the ear forgets."
+          </div>
+          <div style="font-size:0.7rem; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase;">#moingaymottipcontent</div>
+        </div>
+        <div class="work-card-content">
+          <div class="work-tag" data-en="Community · Craft Writing · Vietnamese" data-vi="Cộng Đồng · Nghề Viết · Tiếng Việt">Community · Craft Writing · Vietnamese</div>
+          <div class="work-title">Viết Ads</div>
+          <div class="work-desc" data-en="A Facebook group I founded for people who love advertising copy: the language of it, the craft of it. I write the posts, break down what makes a line work, and run a daily content tip series. A space to write, a space to read." data-vi="Một nhóm Facebook mình lập ra cho những người yêu content quảng cáo: yêu con chữ, yêu cái nghề. Mình viết bài, mổ xẻ vì sao một câu hay, và duy trì chuỗi tip content mỗi ngày. Một nơi để viết, một nơi để đọc.">
+            A Facebook group I founded for people who love advertising copy: the language of it, the craft of it.
+          </div>
+          <div class="copy-sample">
+            <div class="copy-sample-label" data-en="What I Write About" data-vi="Mình Viết Về">What I Write About</div>
+            <p data-en="Simplicity. Visual storytelling. Rhetorical questions. The small decisions that separate a line people scroll past from a line they screenshot." data-vi="Sự đơn giản. Kể chuyện bằng hình ảnh. Câu hỏi tu từ. Những quyết định nhỏ tạo ra khác biệt giữa một câu bị lướt qua và một câu được chụp màn hình.">Simplicity. Visual storytelling. Rhetorical questions. The small decisions that separate a line people scroll past from a line they screenshot.</p>
+          </div>
+          <div class="work-skills">
+            <span class="skill-tag">Community Building</span>
+            <span class="skill-tag">Craft Writing</span>
+            <span class="skill-tag">Vietnamese Copy</span>
+            <span class="skill-tag">Teaching</span>
+          </div>
+          <span class="work-link" data-en="Read the posts →" data-vi="Xem bài viết →">Read the posts →</span>
+        </div>
+      </div>
+      </a>
 
     </div>
   </section>
@@ -853,6 +889,11 @@
         <p data-en="Copy without strategy is decoration. I connect content to business outcomes. Using data, market insight, and audience behavior to inform every word." data-vi="Content không có chiến lược chỉ là trang trí. Mình kết nối nội dung với mục tiêu kinh doanh. Dùng data, hiểu thị trường và hành vi người dùng để định hướng từng câu chữ.">Copy without strategy is decoration.</p>
       </div>
       <div class="skill-card">
+        <div class="skill-icon">📈</div>
+        <h3 data-en="Meta Account Management & Performance Analysis" data-vi="Quản Lý Tài Khoản Meta & Phân Tích Hiệu Quả">Meta Account Management & Performance Analysis</h3>
+        <p data-en="5 years inside Meta's ecosystem, 4 of them as the account lead for Vietnamese advertisers. I set up campaigns, read the performance data, spot what is working and what is not, and turn it into decisions you can act on. Meta Certified Buying Professional." data-vi="5 năm trong hệ sinh thái Meta, 4 năm trong đó làm account lead cho nhà quảng cáo Việt. Mình thiết lập chiến dịch, đọc số liệu hiệu quả, nhìn ra cái gì đang chạy tốt và cái gì không, rồi biến nó thành quyết định bạn có thể hành động ngay. Chứng nhận Meta Certified Buying Professional.">5 years inside Meta's ecosystem, 4 of them as the account lead for Vietnamese advertisers.</p>
+      </div>
+      <div class="skill-card">
         <div class="skill-icon">🤖</div>
         <h3 data-en="AI-Enhanced Writing" data-vi="Viết Hỗ Trợ AI">AI-Enhanced Writing</h3>
         <p data-en="I've trained AI models to evaluate content quality. I understand how machines read copy. And I use that knowledge to write copy that works for both humans and algorithms." data-vi="Mình đã huấn luyện AI đánh giá chất lượng content. Mình hiểu máy móc đọc content như thế nào. Và dùng kiến thức đó để viết content hiệu quả với cả người lẫn thuật toán.">I've trained AI models to evaluate content quality.</p>
@@ -885,11 +926,73 @@
 
   <div class="divider"></div>
 
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services" style="background: var(--surface);">
+    <div class="section-label" data-en="Work With Me" data-vi="Làm Việc Cùng Mình">Work With Me</div>
+    <div class="section-title" style="color:var(--text);" data-en="Three ways I help brands." data-vi="Ba cách mình đồng hành cùng thương hiệu.">Three ways I help brands.</div>
+    <p style="color: var(--muted); max-width: 680px; margin-bottom: 48px; font-size: 1rem; line-height: 1.9;" data-en="I take on freelance and retainer work. Most clients start with one of these and grow into the others." data-vi="Mình nhận dự án freelance và hợp tác dài hạn. Đa số khách hàng bắt đầu từ một mục, rồi mở rộng dần sang các mục còn lại.">
+      I take on freelance and retainer work. Most clients start with one of these and grow into the others.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+
+      <div class="strategy-card">
+        <div class="strategy-card-label" data-en="01 · Words" data-vi="01 · Câu Chữ">01 · Words</div>
+        <div class="strategy-card-title" data-en="Vietnamese Copy &amp; Transcreation" data-vi="Content Tiếng Việt &amp; Chuyển Ngữ">Vietnamese Copy &amp; Transcreation</div>
+        <p data-en="Taglines, website copy, campaign copy, product descriptions, and brand voice guides. English master copy rebuilt in Vietnamese that lands with the same weight, not translated word for word." data-vi="Tagline, nội dung website, content chiến dịch, mô tả sản phẩm và bộ hướng dẫn giọng thương hiệu. Bản gốc tiếng Anh được dựng lại bằng tiếng Việt sao cho giữ nguyên sức nặng, không dịch từng chữ.">
+          Taglines, website copy, campaign copy, product descriptions, and brand voice guides.
+        </p>
+        <div style="margin-top:16px;"><span class="skill-tag">Taglines</span> <span class="skill-tag">Web Copy</span> <span class="skill-tag">Brand Voice</span></div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-card-label" data-en="02 · Numbers" data-vi="02 · Số Liệu">02 · Numbers</div>
+        <div class="strategy-card-title" data-en="Meta Ad Account Management" data-vi="Quản Lý Tài Khoản Quảng Cáo Meta">Meta Ad Account Management</div>
+        <p data-en="Campaign setup, audience and budget structure, creative testing, and a monthly performance read you can actually act on. Five years doing this inside Meta&apos;s own ecosystem for Vietnamese advertisers." data-vi="Thiết lập chiến dịch, cấu trúc tệp và ngân sách, test creative, và báo cáo hiệu quả hàng tháng đủ rõ để bạn ra quyết định. Năm năm làm đúng việc này trong hệ sinh thái của chính Meta, cho nhà quảng cáo Việt.">
+          Campaign setup, audience and budget structure, creative testing, and a monthly performance read you can actually act on.
+        </p>
+        <div style="margin-top:16px;"><span class="skill-tag">Ads Manager</span> <span class="skill-tag">Performance Reporting</span> <span class="skill-tag">Creative Testing</span></div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-card-label" data-en="03 · Direction" data-vi="03 · Định Hướng">03 · Direction</div>
+        <div class="strategy-card-title" data-en="Content Strategy &amp; Advisory" data-vi="Chiến Lược Nội Dung &amp; Tư Vấn">Content Strategy &amp; Advisory</div>
+        <p data-en="Content audits, full-funnel planning, and the frameworks your team uses after I leave. For brands entering the Vietnamese market, and Vietnamese brands going out." data-vi="Audit nội dung, lập kế hoạch full-funnel, và bộ framework để đội ngũ của bạn tự chạy tiếp sau khi mình bàn giao. Dành cho thương hiệu muốn vào thị trường Việt, và thương hiệu Việt muốn ra ngoài.">
+          Content audits, full-funnel planning, and the frameworks your team uses after I leave.
+        </p>
+        <div style="margin-top:16px;"><span class="skill-tag">Content Audit</span> <span class="skill-tag">Full Funnel</span> <span class="skill-tag">Market Entry</span></div>
+      </div>
+
+    </div>
+
+    <!-- CREDENTIALS -->
+    <div style="margin-top:48px; padding-top:32px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:40px;">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--accent); line-height:1;">5</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:8px;" data-en="Years inside Meta&apos;s ecosystem" data-vi="Năm trong hệ sinh thái Meta">Years inside Meta&apos;s ecosystem</div>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--accent); line-height:1;">3</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:8px;" data-en="Markets: Vietnam, Oceania, SEA" data-vi="Thị trường: Việt Nam, Châu Đại Dương, ĐNA">Markets: Vietnam, Oceania, SEA</div>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--accent); line-height:1;">76K</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:8px;" data-en="Organic reach built from 2,379" data-vi="Lượt tiếp cận tự nhiên, từ 2.379">Organic reach built from 2,379</div>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <div style="font-size:0.75rem; color:var(--muted); line-height:1.9;" data-en="Meta Certified Buying Professional (2022) · MBA, University of Adelaide · Bilingual EN/VI" data-vi="Meta Certified Buying Professional (2022) · MBA, Đại học Adelaide · Song ngữ Anh/Việt">Meta Certified Buying Professional (2022) · MBA, University of Adelaide · Bilingual EN/VI</div>
+      </div>
+    </div>
+  </section>
+
   <!-- FIELD NOTES & NARRATIVES TEASER -->
   <section style="background: var(--bg);">
     <div class="section-label" data-en="More From Lynn" data-vi="Thêm Từ Lynn">More From Lynn</div>
     <div class="section-title" style="color:var(--text);" data-en="Field notes and stories." data-vi="Ghi chú và những câu chuyện.">Field notes and stories.</div>
-    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 32px;">
 
       <a href="best-practices.html" style="text-decoration:none; display:block;">
         <div class="visual-card" style="min-height:200px; transition: border-color 0.3s, transform 0.3s;">
@@ -907,14 +1010,6 @@
         </div>
       </a>
 
-      <a href="viet-ads.html" style="text-decoration:none; display:block;">
-        <div class="visual-card" style="min-height:200px; transition: border-color 0.3s, transform 0.3s;">
-          <div class="visual-card-label" data-en="Viết Ads Group" data-vi="Nhóm Viết Ads">Viết Ads Group</div>
-          <div class="visual-card-quote vi-text" data-en="&quot;Con mắt sẽ nhớ những thứ mà đôi tai sẽ quên.&quot;" data-vi="&quot;Con mắt sẽ nhớ những thứ mà đôi tai sẽ quên.&quot;">"Con mắt sẽ nhớ những thứ mà đôi tai sẽ quên."</div>
-          <div style="margin-top:20px; color:var(--accent); font-size:0.85rem; font-weight:500;" data-en="Read the posts →" data-vi="Xem bài viết →">Read the posts →</div>
-        </div>
-      </a>
-
     </div>
   </section>
 
@@ -927,8 +1022,8 @@
       <h2>
         <span data-en='Let&apos;s make<br><em style="font-family:&apos;Playfair Display&apos;,serif; color:var(--accent)">something real.</em>' data-vi='Cùng nhau tạo ra<br><em style="font-family:&apos;Playfair Display&apos;,serif; color:var(--accent)">điều gì đó thật.</em>'>Let's make<br><em style="font-family:'Playfair Display',serif; color:var(--accent)">something real.</em></span>
       </h2>
-      <p data-en="I'm available for freelance copywriting, transcreation, and content strategy projects. Especially for brands targeting Vietnamese audiences in Singapore and Vietnam." data-vi="Mình nhận dự án freelance viết content, chuyển ngữ sáng tạo và tư vấn chiến lược nội dung. Đặc biệt cho các thương hiệu hướng đến người Việt tại Singapore và Việt Nam.">
-        I'm available for freelance copywriting, transcreation, and content strategy projects. Especially for brands targeting Vietnamese audiences in Singapore and Vietnam.
+      <p data-en="I'm available for freelance copywriting, transcreation, content strategy, and Meta ad account management. Especially for brands targeting Vietnamese audiences in Singapore and Vietnam, and Vietnamese businesses expanding overseas." data-vi="Mình nhận dự án freelance viết content, chuyển ngữ sáng tạo, tư vấn chiến lược nội dung và quản lý tài khoản quảng cáo Meta. Đặc biệt cho các thương hiệu hướng đến người Việt tại Singapore và Việt Nam, và doanh nghiệp Việt muốn mở rộng ra nước ngoài.">
+        I'm available for freelance copywriting, transcreation, content strategy, and Meta ad account management. Especially for brands targeting Vietnamese audiences in Singapore and Vietnam, and Vietnamese businesses expanding overseas.
       </p>
       <div class="contact-links">
         <a href="mailto:Lynn.t.l.h@gmail.com" class="btn" data-en="Email Me" data-vi="Nhắn Cho Mình">Email Me</a>
@@ -938,7 +1033,7 @@
   </section>
 
   <footer>
-    <p data-en="© 2026 Lynn Truong. Vietnamese Copywriter & Content Strategist. Singapore." data-vi="© 2026 Lynn Truong. Chuyên Viết Content & Chiến Lược Nội Dung Tiếng Việt. Singapore.">© 2026 Lynn Truong. Vietnamese Copywriter & Content Strategist. Singapore.</p>
+    <p data-en="© 2026 Lynn Truong. Vietnamese Copywriter, Content Strategist & Meta Ads Specialist. Singapore." data-vi="© 2026 Lynn Truong. Chuyên Viết Content, Chiến Lược Nội Dung & Quảng Cáo Meta. Singapore.">© 2026 Lynn Truong. Vietnamese Copywriter, Content Strategist & Meta Ads Specialist. Singapore.</p>
     <p style="color: var(--muted); font-size: 0.75rem;" data-en="Available for freelance projects." data-vi="Nhận dự án freelance.">Available for freelance projects.</p>
   </footer>
 
