@@ -140,3 +140,7 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
   html{scroll-padding-top:112px}
 }
 @media(max-width:400px){.logo{font-size:1.1rem;gap:8px}.mark{width:36px;height:36px;font-size:.85rem}}
+
+/* keep the chart and its next steps close together */
+.site .hero.lead-in{padding-bottom:20px}
+.site .next{padding-top:20px;padding-bottom:40px}
