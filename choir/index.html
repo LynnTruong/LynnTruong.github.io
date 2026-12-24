@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>St Anthony Choir</title>
+<meta name="claude:search" content="A choir practice page: Mass song sheets, practice videos by voice, and cantor psalms, grouped by Mass day. Singers pick the Mass day, then tap their voice under a song. The files open in Google Drive for approved choir members only.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -29,16 +30,16 @@ footer{padding-block:30px 48px;color:var(--soft);display:grid;gap:10px;font-size
 <body>
 <header><div class="w"><img src="logo.png" alt="St Anthony Choir logo with a white lily"><div><h1>St Anthony Choir</h1><p>Song sheets, practice videos and cantor psalms</p></div></div></header>
 <main class="w">
-<div class="pick"><div><b id="dl">Mass day</b><div class="row" id="days" role="group" aria-labelledby="dl" style="display:flex"></div></div>
-<div><b id="vl">My voice</b><div class="row" id="voices" role="group" aria-labelledby="vl" style="display:flex"></div></div></div>
+<div class="pick"><div><b id="dl">Mass day</b><div class="row" id="days" role="group" aria-labelledby="dl" style="display:flex"></div></div></div>
 <div id="out" aria-live="polite"></div>
 </main>
 <footer class="w"><p><b>Can't open a file?</b> Sign in with the Google account that was approved for the choir folder. If you are new, <a href="https://drive.google.com/drive/folders/1lJYZJyK7WlDY8ElMy2JdDqx7wrsb2y8O" target="_blank" rel="noopener noreferrer" style="color:inherit">open the choir folder</a>, tap Request access and wait for approval.</p>
+<p><b>Already approved but still asked?</b> Your phone may be using another Google account. Tap Switch account and choose the approved one.</p>
 <p>For choir members only. Please don't record, copy or share these files. Many of the hymns are under copyright.</p></footer>
 <script>
 {
 const D={"songs":{"Angels We Have Heard on High":{"t":"Angels We Have Heard on High","v":[["All voices","1uetxiaV5gyVWQtUGE9Ar_THa46c5IaAm"],["Soprano","1Het2H7fcWsvu_RFUv8PHMIyDtSE74dfc"],["Alto","1aM8JhPauSefAKpP6oPZZilKuE3FUreDm"],["Tenor","1jRqj98IJn527t2TOtxMHWWku-_g7Kwpl"],["Bass","1PNJSxu4EWXArc49XGAeVF7Ydfsjh04FP"]],"y":null},
-"As with Gladness Men of Old":{"t":"As with Gladness Men of Old","v":[],"y":"sXR1qKPxxhg"},
+"As with Gladness Men of Old":{"t":"As with Gladness Men of Old","v":[["Melody","1eOWDC4Xc6GV304AjeaOeNYOf295nEZ82"]],"y":"sXR1qKPxxhg"},
 "Away in a Manger":{"t":"Away in a Manger","v":[["All voices","1d3mB6Z5fCUb3tncOcPI1pIhsGp5b2LJ0"],["Soprano","10Ln2i_7THOx6vyfg8VI60v46fbeYEd1O"],["Tenor","17wvYwD7_XTNvgqLNWWDoMIYMUDcWdJzz"]],"y":null},
 "Christ Be Our Light":{"t":"Christ Be Our Light","v":[["All voices","1Jm6rZKbB8rY-aU1UNqAUU3y2tBNcc8ak"],["Soprano","18_tisJAMKx3t2W8te2kCS7JtKwMtr3kq"],["Alto","1_LSsDEvCDMJpcgQPiVBOKudo28-w2ufk"],["Tenor","1e6CL4NfbLP_5H0-w7P82XD1lC1GrvYRa"],["Bass","1yI6e9OalNaR2k7kJ5txyWE5ujKuLXoJ4"],["Descant","1z1d1Z8odNgWgA9ecsVpY9vqNkMWz0Em0"]],"y":"Tr5XhaRaL0M"},
 "Daily Daily Sing to Mary":{"t":"Daily, Daily, Sing to Mary","v":[["Melody","1QKhnsqlp9s8rGRvh21ti8YIUqDTT7nf9"]],"y":"46fhBgKhqfI"},
@@ -62,18 +63,15 @@ const D={"songs":{"Angels We Have Heard on High":{"t":"Angels We Have Heard on H
 const $=i=>document.getElementById(i),file=i=>`https://drive.google.com/file/d/${i}/view`;
 const link=(t,u,c='')=>`<a class="b ${c}" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const fmt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-SG',o),n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-let day=(D.days.find(x=>x.d>=today)||D.days.at(-1)).d,voice='All voices';
-try{voice=localStorage.getItem('voice')||voice}catch{}
-const mine=(v,all)=>v===voice||(voice==='All voices'||!all.some(a=>a[0]===voice))&&/^(All voices|Melody)$/.test(v);
+let day=(D.days.find(x=>x.d>=today)||D.days.at(-1)).d;
 function draw(){
  $('days').innerHTML=D.days.map(x=>`<button data-d="${x.d}" aria-pressed="${x.d===day}">${fmt(x.d,{day:'numeric',month:'short'})} · ${x.n}</button>`).join('');
- $('voices').innerHTML=['All voices','Soprano','Alto','Tenor','Bass'].map(v=>`<button data-v="${v}" aria-pressed="${v===voice}">${v}</button>`).join('');
  const x=D.days.find(q=>q.d===day),p=D.psalms.find(q=>q.d===day);
  $('out').innerHTML=`<section><div class="head"><div><h2>${x.n}</h2><p>${fmt(x.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>${link('Open the Mass song sheet',file(x.sheet),'sheet')}</div></section>
- <section><h2>Practice videos</h2>${x.s.map(([slot,k])=>{const s=D.songs[k];return `<article><div><small>${slot}</small><h3>${s.t}</h3></div><div class="row">${s.v.map(([v,i])=>link(v,file(i),mine(v,s.v)?'mine':'')).join('')}${s.y?link('YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
- <section><h2>Cantor duty</h2>${p?`<article><div><small>Responsorial psalm, Year B</small><h3>Psalm ${p.p}</h3></div><div class="row">${link('Score',file(p.score))}${link('Short video',file(p.short))}${link('Full video, as at Mass',file(p.full))}</div></article>`:'<article><p>The psalm for this Mass is not ready yet.</p></article>'}</section>`;
+ <section><h2>Practice videos</h2><p>Tap your voice under a song to play its video.</p>${x.s.map(([slot,k])=>{const s=D.songs[k];return `<article><div><small>${slot}</small><h3>${s.t}</h3></div><div class="row">${s.v.map(([v,i])=>link('▶︎ '+v,file(i))).join('')}${s.y?link('▶︎ YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
+ <section><h2>Cantor duty</h2>${p?`<article><div><small>Responsorial psalm, Year B</small><h3>Psalm ${p.p}</h3></div><div class="row">${link('Score',file(p.score))}${link('▶︎ Short video',file(p.short))}${link('▶︎ Full video, as at Mass',file(p.full))}</div></article>`:'<article><p>The psalm for this Mass is not ready yet.</p></article>'}</section>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.d?`[data-d="${b.dataset.d}"]`:`[data-v="${b.dataset.v}"]`;if(b.dataset.d)day=b.dataset.d;else{voice=b.dataset.v;try{localStorage.setItem('voice',voice)}catch{}}draw();document.querySelector(s).focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('#out .row a');if(a){document.querySelectorAll('.mine').forEach(x=>x.classList.remove('mine'));a.classList.add('mine');return}const b=e.target.closest('button');if(!b)return;day=b.dataset.d;draw();document.querySelector(`[data-d="${day}"]`).focus()});
 draw();
 }
 </script>
