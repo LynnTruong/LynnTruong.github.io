@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The cheapest clicks brought the most expensive customers | Lynn Truong</title>
+<meta name="description" content="A Python and pandas story about Meta Ads: why the ad set with the cheapest clicks can have the worst cost per purchase. Includes code."/>
+<meta property="og:title" content="The cheapest clicks brought the most expensive customers | Lynn Truong"/>
+<meta property="og:description" content="A Python and pandas story about Meta Ads: why the ad set with the cheapest clicks can have the worst cost per purchase. Includes code."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Lynn Truong</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><div class="story"><p class="small"><a href="../data.html">All data stories</a></p><h1>The cheapest clicks brought the most expensive customers</h1><p class="lead">Pick a winner by cost per click, and you may be scaling the ad set that sells the least.</p></div></div></div>
+<section style="padding-top:20px"><div class="wrap"><div class="story">
+<p class="note"><strong>Simulated data.</strong> I made up these 5 ad sets over 28 days to show a method, and built the pattern in on purpose. No client or Meta data is used, so please don't treat the numbers as benchmarks.</p>
+<h2>The question</h2>
+<p>You have five ad sets and extra budget for one. Which one gets it?</p>
+<h2>What the data says</h2>
+<p>Choose your winner by clicks first. Then see if it survives.</p>
+<div class="box">
+  <div class="seg" id="seg" role="group" aria-label="Choose a metric"><button type="button" data-key="ctr" aria-pressed="false">Click rate</button><button type="button" data-key="cpc" aria-pressed="true">Cost per click</button><button type="button" data-key="cpa" aria-pressed="false">Cost per purchase</button><button type="button" data-key="roas" aria-pressed="false">ROAS</button></div>
+  <p class="chart-title" id="ct" aria-live="polite"></p>
+  <div class="bars" id="ads"></div>
+  <p class="small">Best result at the top. The giveaway video is in red so you can follow it.</p>
+  <details><summary>See the numbers as a table</summary><div class="scroll" id="tbl"></div></details>
+</div>
+<p>The giveaway video wins on clicks at $0.13 each. But each purchase costs $23.96, the highest of the five. The cart reminder has the most expensive clicks at $0.71, and the cheapest purchases at $11.49.</p>
+<p>A giveaway attracts people who like free things. That is a different crowd from people who like your product.</p>
+<h2>What I would do</h2>
+<p>I would <strong>not</strong> move everything to the cart reminder, even though it wins. It only reaches people who already filled a cart, so it runs out of people fast, and some of them would have bought anyway.</p>
+<p>I would put the extra budget into the product carousel, the best of the ad sets that find <em>new</em> buyers, at $15.53 per purchase. Raise it in steps, and stop if the cost per purchase climbs past break-even.</p>
+<p>Not sure what your break-even is? <a href="../analytics.html">Try the calculator</a>.</p>
+<h2>The Python behind it</h2>
+<pre>import pandas as pd
+
+ads = pd.read_csv(&quot;ads_sample.csv&quot;)
+
+# 1. Add up every day, one row per ad set
+totals = ads.groupby(&quot;ad_set&quot;)[[&quot;spend&quot;, &quot;clicks&quot;, &quot;purchases&quot;, &quot;revenue&quot;]].sum()
+
+# 2. Work out the ratios AFTER adding up, never before
+totals[&quot;cost_per_click&quot;] = totals[&quot;spend&quot;] / totals[&quot;clicks&quot;]
+totals[&quot;cost_per_purchase&quot;] = totals[&quot;spend&quot;] / totals[&quot;purchases&quot;]
+totals[&quot;roas&quot;] = totals[&quot;revenue&quot;] / totals[&quot;spend&quot;]
+
+# 3. Cheapest clicks first
+ratios = totals[[&quot;cost_per_click&quot;, &quot;cost_per_purchase&quot;, &quot;roas&quot;]]
+print(ratios.sort_values(&quot;cost_per_click&quot;).round(2))</pre>
+<p>What it prints:</p>
+<pre>                  cost_per_click  cost_per_purchase  roas
+ad_set                                                   
+Giveaway video              0.13              23.96  1.75
+Trend reel                  0.19              17.51  2.56
+Product carousel            0.49              15.53  3.72
+Customer review             0.59              18.08  3.29
+Cart reminder               0.71              11.49  5.35</pre>
+<p>The step people get wrong is number 2. If you work out the cost per purchase for each day and then average those, a quiet day counts as much as a busy one. Add up first, then divide.</p>
+<p class="small">Try it yourself: <a href="../data/ads_sample.csv" download>the data</a>, <a href="../data/cheap_clicks.py" download>the analysis</a>, and <a href="../data/make_ads_sample.py" download>how I simulated it</a>.</p>
+
+<h2>Got a question like this about your own numbers?</h2>
+<p>That is my favourite kind of email.</p>
+<div class="btns"><a class="btn" href="../index.html#contact">Get in touch</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span>Marketing &amp; client analytics, content strategy, applied AI &amp; data. Singapore.</span><a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<script src="../assets/site.js"></script>
+<script>
+const A={"Giveaway video": [1629.11, 405954.0, 12069.0, 68.0, 2843.79], "Trend reel": [1558.66, 340460.0, 8244.0, 89.0, 3985.31], "Product carousel": [1397.82, 200368.0, 2843.0, 90.0, 5202.73], "Customer review": [1283.77, 169802.0, 2176.0, 71.0, 4221.15], "Cart reminder": [826.98, 72987.0, 1164.0, 72.0, 4421.97]}; // spend, impressions, clicks, purchases, revenue
+const M={ctr:["Click rate",r=>r[2]/r[1]*100,v=>v.toFixed(2)+"%",-1,"More people click the giveaway video than any other ad."],
+cpc:["Cost per click",r=>r[0]/r[2],v=>"$"+v.toFixed(2),1,"The giveaway video looks like the clear winner."],
+cpa:["Cost per purchase",r=>r[0]/r[3],v=>"$"+v.toFixed(2),1,"The giveaway video is now last."],
+roas:["ROAS",r=>r[4]/r[0],v=>v.toFixed(2)+"x",-1,"Last again: it earns the least for each dollar spent."]};
+function draw(k){
+  const [n,f,fmt,dir,say]=M[k];ct.textContent=n+". "+say;
+  site.bars(ads,Object.entries(A).map(([name,r])=>({name,value:f(r),flag:name==="Giveaway video",tip:r[3]+" purchases from "+r[2].toLocaleString("en-US")+" clicks"})).sort((a,b)=>dir*(a.value-b.value)),fmt);
+}
+site.segment(seg,draw);draw("cpc");
+site.table(tbl,["Ad set","Spend","Clicks","Purchases","Click rate","Cost per click","Cost per purchase","ROAS"],Object.entries(A).map(([n,r])=>[n,"$"+r[0].toLocaleString("en-US"),r[2].toLocaleString("en-US"),r[3],...["ctr","cpc","cpa","roas"].map(k=>M[k][2](M[k][1](r)))]));
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Applied AI &amp; Data Stories | Lynn Truong</title>
+<meta name="description" content="Power BI, Python and ad performance case studies by Lynn Truong. Interactive data stories that end with a business decision."/>
+<meta property="og:title" content="Applied AI &amp; Data Stories | Lynn Truong"/>
+<meta property="og:description" content="Power BI, Python and ad performance case studies by Lynn Truong. Interactive data stories that end with a business decision."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Lynn Truong</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="index.html" data-vi="Trang chủ">Home</a><a href="analytics.html" data-vi="Phân tích Meta Ads">Client Analytics</a><a href="content.html" data-vi="Chiến lược nội dung">Content Strategy</a><a href="data.html" aria-current="page" data-vi="AI &amp;amp; Data">AI &amp; Data Stories</a><a href="index.html#contact" data-vi="Liên hệ">Contact</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></div>
+</div></header>
+<main id="main">
+
+<div class="pagehead"><div class="wrap">
+  <h1 data-vi="Bộ dữ liệu nào cũng giấu một câu chuyện.">Every dataset is hiding an argument.</h1>
+  <p class="lead" data-vi="Mình đang học Ứng dụng AI &amp;amp; Phân tích Data ở BCG RISE 2.0, và chia sẻ những gì mình học. Mỗi bài hỏi một câu về kinh doanh, cho bạn xem dữ liệu, và kết bằng việc mình sẽ làm. (Các bài viết bằng tiếng Anh.)">I'm studying Applied AI &amp; Data Analytics with BCG RISE 2.0, and I publish what I learn. Each story asks one business question, shows the data, and ends with what I'd do.</p>
+</div></div>
+<section><div class="wrap">
+  <h2 data-vi="Câu chuyện data">Data stories</h2>
+  <div class="seg" id="filter" role="group" aria-label="Filter stories">
+    <button type="button" data-key="all" aria-pressed="true" data-vi="Tất cả">All</button><button type="button" data-key="powerbi" aria-pressed="false">Power BI</button><button type="button" data-key="python" aria-pressed="false">Python</button><button type="button" data-key="ads" aria-pressed="false">Meta Ads</button>
+  </div>
+  <div class="grid two" id="stories" style="margin-top:12px">
+    <!-- NEW STORY: copy one card, paste it here at the top, change the link, date, text and data-topic -->
+    <a class="box" data-topic="powerbi" href="stories/superstore-furniture.html"><p class="small">24 Dec 2026</p><h3>The #2 furniture seller that loses money</h3><p>Tables brought in $1.06M of sales and still lost $72.5K. Where the profit goes, and what I'd check before the next promotion.</p><div class="tags"><span>Power BI</span><span>DAX</span><span>Retail</span></div></a>
+    <a class="box" data-topic="python ads" href="stories/cheap-clicks.html"><p class="small">24 Dec 2026</p><h3>The cheapest clicks brought the most expensive customers</h3><p>Five ad sets, four metrics, and a ranking that turns upside down. With the pandas code to check your own account.</p><div class="tags"><span>Python</span><span>pandas</span><span>Meta Ads</span></div></a>
+  </div>
+</div></section>
+<section class="warm"><div class="wrap">
+  <h2 data-vi="Những thứ mình đã làm">Things I've built</h2>
+  <div class="grid">
+    <div class="box"><h3 data-vi="Portal học viên (bản thử)">Student portal prototype</h3><p data-vi="Cho một studio nghệ thuật: check-in bằng QR, trang phụ huynh, dashboard quản lý có chỉnh giá, nhắc gia hạn, và ghi chú tiến bộ kèm ảnh.">For an art studio: QR check-in, parent portal, admin dashboard with a pricing editor, renewal alerts, and progress notes with photos.</p></div>
+    <div class="box"><h3 data-vi="Dashboard chỉ đường trong trường">Campus wayfinding dashboard</h3><p data-vi="Bảng lịch “Now / Next” cho sinh viên, chạy trên GitHub Pages, lấy dữ liệu từ Google Sheets.">A live “Now / Next” schedule board for university students, built on GitHub Pages with Google Sheets as the data source.</p></div>
+    <div class="box"><h3 data-vi="AI agent cho quy trình sales">AI sales-workflow agents</h3><p data-vi="Đang làm: chăm sóc lead và báo cáo, cho thương hiệu của mình và khách hàng.">In progress: lead follow-up and reporting, for my own brands and my clients.</p></div>
+  </div>
+</div></section>
+
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span data-vi="Phân tích marketing, chiến lược nội dung, ứng dụng AI &amp;amp; data. Singapore.">Marketing &amp; client analytics, content strategy, applied AI &amp; data. Singapore.</span><a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<script src="assets/site.js"></script>
+<script>
+site.segment(document.getElementById("filter"),k=>document.querySelectorAll("#stories a").forEach(c=>{c.hidden=k!=="all"&&!c.dataset.topic.split(" ").includes(k)}));
+</script>
+</body>
+</html>

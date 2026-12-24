@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>STORY TITLE: say the finding, not the topic | Lynn Truong</title>
+<meta name="description" content="ONE SENTENCE FOR GOOGLE, ABOUT 150 CHARACTERS"/>
+<meta property="og:title" content="STORY TITLE: say the finding, not the topic | Lynn Truong"/>
+<meta property="og:description" content="ONE SENTENCE FOR GOOGLE, ABOUT 150 CHARACTERS"/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Lynn Truong</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><div class="story"><p class="small"><a href="../data.html">All data stories</a></p><h1>STORY TITLE: say the finding, not the topic</h1><p class="lead">One or two lines: what looks true at first, and what the data says instead.</p></div></div></div>
+<section style="padding-top:20px"><div class="wrap"><div class="story">
+<p class="note"><strong>Practice project / Simulated data / Client data shared with permission.</strong> Say which one, and where the data comes from.</p>
+<h2>The question</h2>
+<p>One business question someone would pay to have answered.</p>
+<h2>What the data says</h2>
+<div class="box"><p class="chart-title">Chart title: the finding</p><div class="bars" id="chart"></div></div>
+<p>The one number that matters, in a sentence.</p>
+<h2>What I would do</h2>
+<p>One recommendation, the reason, and the number that will show if it worked.</p>
+<h2>How I built it</h2>
+<details><summary>The code or DAX</summary><pre>paste here</pre></details>
+<details><summary>What to be careful about</summary><p>Gaps in the data, and what it cannot prove.</p></details>
+
+<h2>Got a question like this about your own numbers?</h2>
+<p>That is my favourite kind of email.</p>
+<div class="btns"><a class="btn" href="../index.html#contact">Get in touch</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span>Marketing &amp; client analytics, content strategy, applied AI &amp; data. Singapore.</span><a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<script src="../assets/site.js"></script>
+<script>
+// Change the names and numbers. flag:true paints a bar red.
+site.bars(document.getElementById("chart"),[{name:"Item A",value:120},{name:"Item B",value:80},{name:"Item C",value:-15,flag:true}],site.money);
+</script>
+</body>
+</html>
