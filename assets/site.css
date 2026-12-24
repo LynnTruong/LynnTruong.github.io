@@ -19,7 +19,7 @@ a{color:var(--accent)}
 /* header */
 .top{position:sticky;top:0;z-index:100;background:var(--menu)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
-.logo{font:700 1.25rem var(--serif);color:var(--menu-text);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:12px;line-height:1.2;font:700 1.25rem/1.2 var(--serif);color:var(--menu-text);text-decoration:none;margin-right:auto;white-space:nowrap}
 .links{display:flex;gap:26px}
 .links a{color:var(--menu-soft);text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
 .links a:hover,.links a[aria-current]{color:var(--menu-text);border-color:var(--menu-line)}
@@ -126,3 +126,17 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 .next{padding-top:24px}
 .role{color:var(--accent);font-weight:600;font-size:.9rem;margin:0 0 6px}
 .watch{border-top:1px solid var(--border);padding-top:12px;margin:16px 0 0;font-size:.95rem}
+
+/* invitation under the next steps */
+.cta{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:14px;padding:28px;margin-top:28px}
+.cta>div{flex:1 1 320px}.cta h3,.cta p{margin:0}.cta p{margin-top:6px}
+
+/* L.T mark and slogan in the menu bar */
+.mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--menu-line);border-radius:50%;font-size:1rem;color:var(--menu-line)}
+.slogan{display:block;font:500 .72rem/1.4 var(--sans);color:var(--menu-soft);margin-top:2px}
+@media(max-width:1180px){
+  .top .wrap{padding-top:10px;padding-bottom:30px}
+  .slogan{position:absolute;left:0;right:0;bottom:7px;padding:0 24px;margin:0}
+  html{scroll-padding-top:112px}
+}
+@media(max-width:400px){.logo{font-size:1.1rem;gap:8px}.mark{width:36px;height:36px;font-size:.85rem}}
