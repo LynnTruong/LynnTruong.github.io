@@ -118,3 +118,6 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 }
 @media(max-width:600px){.nums.three{grid-template-columns:1fr}.nums.three>div+div{border-left:0;border-top:1px solid var(--border)}.time li{grid-template-columns:1fr;gap:4px}.box{padding:20px}.nums>div{padding:20px 14px}.nums b{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* LinkedIn headline in the footer */
+.foot-line{flex:0 1 620px}
