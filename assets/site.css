@@ -144,3 +144,10 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 /* keep the chart and its next steps close together */
 .site .hero.lead-in{padding-bottom:20px}
 .site .next{padding-top:20px;padding-bottom:40px}
+
+/* arrow that closes the phone menu */
+.menu-close{display:none}
+@media(max-width:920px){
+  .links{padding-bottom:0}
+  .menu-close{display:grid;place-items:center;width:100%;min-height:52px;border:0;background:none;color:var(--menu-line);cursor:pointer}
+}
