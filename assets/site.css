@@ -121,3 +121,8 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 
 /* LinkedIn headline in the footer */
 .foot-line{flex:0 1 620px}
+
+/* "Who does what next" cards on the home page */
+.next{padding-top:24px}
+.role{color:var(--accent);font-weight:600;font-size:.9rem;margin:0 0 6px}
+.watch{border-top:1px solid var(--border);padding-top:12px;margin:16px 0 0;font-size:.95rem}
