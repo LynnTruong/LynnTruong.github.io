@@ -69,14 +69,16 @@ const $=i=>document.getElementById(i),file=i=>`https://drive.google.com/file/d/$
 const link=(t,u,c='')=>`<a class="b ${c}" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const fmt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-SG',o),n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 let day=(D.days.find(x=>x.d>=today)||D.days.at(-1)).d;
+const h=location.hash.slice(1);if(D.days.some(x=>x.d===h))day=h;
+const sm=d=>fmt(d,{day:'numeric',month:'short'}),also=k=>{const o=D.days.filter(q=>q.d!==day&&q.s.some(a=>a[1]===k)).map(q=>sm(q.d));return o.length?' · also on '+o.join(' and '):''};
 function draw(){
  $('days').innerHTML=D.days.map(x=>`<button data-d="${x.d}" aria-pressed="${x.d===day}">${fmt(x.d,{day:'numeric',month:'short'})} · ${x.n}</button>`).join('');
  const x=D.days.find(q=>q.d===day),p=D.psalms.find(q=>q.d===day);
  $('out').innerHTML=`<section><div class="head"><div><h2>${x.n}</h2><p>${fmt(x.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>${link('Open the Mass song sheet',file(x.sheet),'sheet')}</div></section>
- <section><h2>Practice videos</h2><p>Tap your voice under a song to play its video.</p>${x.s.map(([slot,k])=>{const s=D.songs[k];return `<article><div><small>${slot}</small><h3>${s.t}</h3></div><div class="row">${s.v.map(([v,i])=>link('▶︎ '+v,file(i))).join('')}${s.y?link('▶︎ YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
- <section><h2>Cantor duty</h2>${p?`<article><div><small>Responsorial psalm, Year B</small><h3>Psalm ${p.p}</h3></div><div class="row">${link('Score',file(p.score))}${link('▶︎ Short video',file(p.short))}${link('▶︎ Full video, as at Mass',file(p.full))}</div></article>`:'<article><p>The psalm for this Mass is not ready yet.</p></article>'}</section>`;
+ <section><h2>Practice videos</h2><p><b>${x.n}, ${sm(x.d)}: ${x.s.length} songs in Mass order.</b> Tap your voice under a song to play its video.</p>${x.s.map(([slot,k],i)=>{const s=D.songs[k];return `<article><div><small>${slot}${also(k)}</small><h3>${i+1}. ${s.t}</h3></div><div class="row">${s.v.map(([v,f])=>link('▶︎ '+v,file(f))).join('')}${s.y?link('▶︎ YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
+ <section><h2>Cantor duty</h2><p><b>${x.n}, ${sm(x.d)}</b></p>${p?`<article><div><small>Responsorial psalm, Year B</small><h3>Psalm ${p.p}</h3></div><div class="row">${link('Score',file(p.score))}${link('▶︎ Short video',file(p.short))}${link('▶︎ Full video, as at Mass',file(p.full))}</div></article>`:'<article><p>The psalm for this Mass is not ready yet.</p></article>'}</section>`;
 }
-document.addEventListener('click',e=>{const a=e.target.closest('#out .row a');if(a){document.querySelectorAll('.mine').forEach(x=>x.classList.remove('mine'));a.classList.add('mine');return}const b=e.target.closest('button');if(!b)return;day=b.dataset.d;draw();document.querySelector(`[data-d="${day}"]`).focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('#out .row a');if(a){document.querySelectorAll('.mine').forEach(x=>x.classList.remove('mine'));a.classList.add('mine');return}const b=e.target.closest('button');if(!b)return;day=b.dataset.d;try{history.replaceState(null,'','#'+day)}catch{}draw();document.querySelector(`[data-d="${day}"]`).focus()});
 draw();
 }
 </script>
