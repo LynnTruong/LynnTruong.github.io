@@ -18,9 +18,19 @@
 
   // MOBILE MENU
   const burger = document.querySelector('.burger'), links = document.querySelector('.links');
-  if (burger) burger.addEventListener('click', () => {
-    burger.setAttribute('aria-expanded', links.classList.toggle('open'));
-  });
+  if (burger) {
+    const setMenu = open => { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+    const isOpen = () => links.classList.contains('open');
+    const close = document.createElement('button');
+    close.type = 'button'; close.className = 'menu-close'; close.setAttribute('aria-label', 'Close menu');
+    close.innerHTML = '<svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 13 2l11 10"/></svg>';
+    links.append(close);
+    burger.addEventListener('click', () => setMenu(!isOpen()));
+    close.addEventListener('click', () => { setMenu(false); burger.focus({ preventScroll: true }); });
+    links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', e => { if (isOpen() && !e.target.closest('.top')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); } });
+  }
 
   // TOOLTIP
   const tip = document.createElement('div');
