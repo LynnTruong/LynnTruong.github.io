@@ -21,3 +21,7 @@ Live at https://lynntruong.github.io
 
 Vietnamese text sits in `data-vi="..."`. Stories are in English only.
 To change a colour everywhere, edit the top of `assets/site.css`.
+
+## When you change `assets/site.css` or `assets/site.js`
+
+Change the `?v=...` value after the file name in every page, including `stories/_template.html`. Browsers keep old copies of these files, and a new value makes them load the latest one.
