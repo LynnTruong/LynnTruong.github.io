@@ -19,6 +19,7 @@ header img{width:clamp(92px,20vw,150px);display:block}h1{font-size:clamp(27px,6v
 button,.b{font:600 16px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:9px 15px;border:0;border-radius:5px;background:var(--btn);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .row{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true],.mine{background:var(--on);color:var(--onink)}
 .b.sheet{background:var(--gold);color:#18233b;padding-inline:20px}
+.mp3{background:none;box-shadow:inset 0 0 0 1.5px var(--gold)}.mp3.mine{background:var(--on)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pick{display:grid;gap:18px;padding-block:24px;border-bottom:1px solid var(--line)}.pick div{display:grid;gap:8px}.pick b{font-size:16px}
 section{padding-block:30px 10px}.head{display:grid;gap:14px;justify-items:start}
@@ -28,7 +29,7 @@ footer{padding-block:30px 48px;color:var(--soft);display:grid;gap:10px;font-size
 </style>
 </head>
 <body>
-<header><div class="w"><img src="logo.png" alt="St Anthony Choir logo with a white lily"><div><h1>St Anthony Choir</h1><p>Song sheets, practice videos and cantor psalms</p></div></div></header>
+<header><div class="w"><img src="logo.png" alt="St Anthony Choir logo with a white lily"><div><h1>St Anthony Choir</h1><p>Song sheets, practice videos, piano tracks and cantor psalms</p></div></div></header>
 <main class="w">
 <div class="pick"><div><b id="dl">Mass day</b><div class="row" id="days" role="group" aria-labelledby="dl" style="display:flex"></div></div></div>
 <div id="out" aria-live="polite"></div>
@@ -43,23 +44,23 @@ footer{padding-block:30px 48px;color:var(--soft);display:grid;gap:10px;font-size
 <p>If you own any of this material and have a concern, please tell the choir and we will look into it.</p></footer>
 <script>
 {
-const D={"songs":{"Angels We Have Heard on High":{"t":"Angels We Have Heard on High","v":[["All voices","1uetxiaV5gyVWQtUGE9Ar_THa46c5IaAm"],["Soprano","1Het2H7fcWsvu_RFUv8PHMIyDtSE74dfc"],["Alto","1aM8JhPauSefAKpP6oPZZilKuE3FUreDm"],["Tenor","1jRqj98IJn527t2TOtxMHWWku-_g7Kwpl"],["Bass","1PNJSxu4EWXArc49XGAeVF7Ydfsjh04FP"]],"y":null},
-"As with Gladness Men of Old":{"t":"As with Gladness Men of Old","v":[["Melody","1eOWDC4Xc6GV304AjeaOeNYOf295nEZ82"]],"y":"sXR1qKPxxhg"},
-"Away in a Manger":{"t":"Away in a Manger","v":[["All voices","1d3mB6Z5fCUb3tncOcPI1pIhsGp5b2LJ0"],["Soprano","10Ln2i_7THOx6vyfg8VI60v46fbeYEd1O"],["Tenor","17wvYwD7_XTNvgqLNWWDoMIYMUDcWdJzz"]],"y":null},
-"Christ Be Our Light":{"t":"Christ Be Our Light","v":[["All voices","1Jm6rZKbB8rY-aU1UNqAUU3y2tBNcc8ak"],["Soprano","18_tisJAMKx3t2W8te2kCS7JtKwMtr3kq"],["Alto","1_LSsDEvCDMJpcgQPiVBOKudo28-w2ufk"],["Tenor","1e6CL4NfbLP_5H0-w7P82XD1lC1GrvYRa"],["Bass","1yI6e9OalNaR2k7kJ5txyWE5ujKuLXoJ4"],["Descant","1z1d1Z8odNgWgA9ecsVpY9vqNkMWz0Em0"]],"y":"Tr5XhaRaL0M"},
-"Daily Daily Sing to Mary":{"t":"Daily, Daily, Sing to Mary","v":[["Melody","1QKhnsqlp9s8rGRvh21ti8YIUqDTT7nf9"]],"y":"46fhBgKhqfI"},
+const D={"songs":{"Angels We Have Heard on High":{"t":"Angels We Have Heard on High","m":"12tp-9zW62mVUGnYaNesd6i7Ulh-kKS8r","v":[["All voices","1uetxiaV5gyVWQtUGE9Ar_THa46c5IaAm"],["Soprano","1Het2H7fcWsvu_RFUv8PHMIyDtSE74dfc"],["Alto","1aM8JhPauSefAKpP6oPZZilKuE3FUreDm"],["Tenor","1jRqj98IJn527t2TOtxMHWWku-_g7Kwpl"],["Bass","1PNJSxu4EWXArc49XGAeVF7Ydfsjh04FP"]],"y":null},
+"As with Gladness Men of Old":{"t":"As with Gladness Men of Old","m":"10b23lK1HWcaWYcQSNjkwMSW-kR1JSCXf","v":[["Melody","1eOWDC4Xc6GV304AjeaOeNYOf295nEZ82"]],"y":"sXR1qKPxxhg"},
+"Away in a Manger":{"t":"Away in a Manger","m":"1u67TOPVunhQ3Am21KessbYC9Ki8D8QRh","v":[["All voices","1d3mB6Z5fCUb3tncOcPI1pIhsGp5b2LJ0"],["Soprano","10Ln2i_7THOx6vyfg8VI60v46fbeYEd1O"],["Tenor","17wvYwD7_XTNvgqLNWWDoMIYMUDcWdJzz"]],"y":null},
+"Christ Be Our Light":{"t":"Christ Be Our Light","m":"1vsSP3slnuQ2ULZPhoR2ARoVf-kdOCK1t","v":[["All voices","1Jm6rZKbB8rY-aU1UNqAUU3y2tBNcc8ak"],["Soprano","18_tisJAMKx3t2W8te2kCS7JtKwMtr3kq"],["Alto","1_LSsDEvCDMJpcgQPiVBOKudo28-w2ufk"],["Tenor","1e6CL4NfbLP_5H0-w7P82XD1lC1GrvYRa"],["Bass","1yI6e9OalNaR2k7kJ5txyWE5ujKuLXoJ4"],["Descant","1z1d1Z8odNgWgA9ecsVpY9vqNkMWz0Em0"]],"y":"Tr5XhaRaL0M"},
+"Daily Daily Sing to Mary":{"t":"Daily, Daily, Sing to Mary","m":"1Ke_RvJ1cl9qcOj_nOUVc92-gO48J2K1q","v":[["Melody","1QKhnsqlp9s8rGRvh21ti8YIUqDTT7nf9"]],"y":"46fhBgKhqfI"},
 "Feliz Navidad":{"t":"Feliz Navidad","v":[],"y":"TigBQ-3EncU"},
-"God Rest You Merry Gentlemen":{"t":"God Rest You Merry, Gentlemen","v":[["All voices","1YZ7mhAITkuGCcJB13GK9GVSlzvAUaWp8"],["Soprano","1kEAHMLD992qyiumNwj7Q_FtgV8Pkgrvk"],["Alto","11vYrJssKkt9NgaDV8ImWlu-Z0BFdCG5r"],["Tenor","1Dlg3d_swXqMSVRJFKomO5JNI5SNDHyJS"],["Bass","11gqWEcdmiIZSyYFh_-y_x0rL-iqM4pp2"]],"y":null},
-"Hark The Herald Angels Sing":{"t":"Hark! The Herald Angels Sing","v":[["All voices","1Reyl0NQm_cBDZNm2At3hf9kO-6C47iqU"],["Soprano","1OvaMVecCTNIiCB9VyKcpwzDhD1qeqk8c"],["Alto","1Tq8Uyq6dQM304u6bfeFycQgZ8Y0mMPXR"],["Tenor","1Ii3UTCGVTYj4lg1Ytk8onExjT0yCy_xT"],["Bass","1_RBUp1nWVx3xTSPdj8UnGWshWcKk43F0"]],"y":null},
-"Joy to the World":{"t":"Joy to the World","v":[["All voices","10tp4Xa84EEMCYbiqYMO53MwY3efl2pTg"],["Soprano","1ekgMOnc56BEPnZqHJE0OjNIxT72GcSSy"],["Alto","1cZqm5xQLJ1in9rsgJicWNIsd_cRm6XSK"],["Tenor","10i9W2OV8B85SmOIyzRa8kD4RiTWcwe21"],["Bass","1Km2XNcwrjRasJV5DrC1LMsXqC5flES5b"]],"y":null},
-"Mary Is Our Queen":{"t":"Mary Is Our Queen","v":[["Melody","1qmn5hiKmt6WQF6W50nUG71glgS7b12DI"]],"y":"_ewp-Qy1_iw"},
+"God Rest You Merry Gentlemen":{"t":"God Rest You Merry, Gentlemen","m":"1HnhujT_2oAEcCr-0gNHRheYAOcV8RSgA","v":[["All voices","1YZ7mhAITkuGCcJB13GK9GVSlzvAUaWp8"],["Soprano","1kEAHMLD992qyiumNwj7Q_FtgV8Pkgrvk"],["Alto","11vYrJssKkt9NgaDV8ImWlu-Z0BFdCG5r"],["Tenor","1Dlg3d_swXqMSVRJFKomO5JNI5SNDHyJS"],["Bass","11gqWEcdmiIZSyYFh_-y_x0rL-iqM4pp2"]],"y":null},
+"Hark The Herald Angels Sing":{"t":"Hark! The Herald Angels Sing","m":"1l9Ir4I-QZKYUG0OGpMg8KxANYXjxV3Sm","v":[["All voices","1Reyl0NQm_cBDZNm2At3hf9kO-6C47iqU"],["Soprano","1OvaMVecCTNIiCB9VyKcpwzDhD1qeqk8c"],["Alto","1Tq8Uyq6dQM304u6bfeFycQgZ8Y0mMPXR"],["Tenor","1Ii3UTCGVTYj4lg1Ytk8onExjT0yCy_xT"],["Bass","1_RBUp1nWVx3xTSPdj8UnGWshWcKk43F0"]],"y":null},
+"Joy to the World":{"t":"Joy to the World","m":"1yklp11GjC_kvYkegy-yof5nNAIaHsWb9","v":[["All voices","10tp4Xa84EEMCYbiqYMO53MwY3efl2pTg"],["Soprano","1ekgMOnc56BEPnZqHJE0OjNIxT72GcSSy"],["Alto","1cZqm5xQLJ1in9rsgJicWNIsd_cRm6XSK"],["Tenor","10i9W2OV8B85SmOIyzRa8kD4RiTWcwe21"],["Bass","1Km2XNcwrjRasJV5DrC1LMsXqC5flES5b"]],"y":null},
+"Mary Is Our Queen":{"t":"Mary Is Our Queen","m":"1j5hJfQcqNjhqukDUZw0FHve4sx8wTFiC","v":[["Melody","1qmn5hiKmt6WQF6W50nUG71glgS7b12DI"]],"y":"_ewp-Qy1_iw"},
 "Mary's Boy Child":{"t":"Mary's Boy Child","v":[],"y":"EC9vGM_jIjI"},
-"O Come All Ye Faithful":{"t":"O Come All Ye Faithful","v":[["All voices","11zpnIKtD6dOMboUJ-cJHUV_J_PKbnyLr"],["Soprano","1haXjGSBK77kFR3-uA_5E37qq7RuLGYHy"],["Alto","1Jdnl3gZkLsh4a7KaqXtoBtqEmkFYoVhL"],["Tenor","1lBWLgjN_HnqlR5azSOsd4HRbAVURSp6m"],["Bass","1cLjDMN9ISz98m7NxsLrbEPvnVyTDgMsa"]],"y":null},
-"O Little Town of Bethlehem":{"t":"O Little Town of Bethlehem","v":[["Melody","1QzwAYpmRzTmfHAhjJ-ItGbiSgi6UNUte"]],"y":"yM9ALXiAgUk"},
-"On This Day O Beautiful Mother":{"t":"On This Day, O Beautiful Mother","v":[["Melody","1svn0XjUOeP4SOI_xMnFSFK3knNEue01v"]],"y":"x18UfKCnli4"},
-"Praise Her with a Flower":{"t":"Praise Her with a Flower","v":[["All voices","19qWDWehGWVqA4MnVqTDs65dCJkDnu4Nk"],["Upper voice","1HjkrAbB5pmr1pr9e1kaR--tV8zm5tN4V"],["Lower voice","1_wslKCnBtJBH1zlxnMk9N1rxCjVsp1dE"]],"y":"VXz5jez_qmE"},
-"The First Noel":{"t":"The First Noel","v":[["All voices","1xAXoB6HsnQYbNwZPoKpagmYDsxd4vV53"],["Soprano","1Uq6RGrQ46Z5WYPZwwVx6UgsIVOZ-ShUV"],["Alto","1phZ2RNuO0_5LBmcdve1SCelgFSA_MmCt"],["Tenor","1-pjsorti5z2E5BHRzOLoY8QFU4i5DR39"],["Bass","1D1vkhpakdAeR6advPJteYm0Ja7BKODaI"]],"y":"D5uud2fjtoo"},
-"We Three Kings":{"t":"We Three Kings","v":[["Melody","1NZrLZ3xfVWLhVOY64PXIQQOxiyjJ8W1F"]],"y":"yvn3hOc_g2I"}},
+"O Come All Ye Faithful":{"t":"O Come All Ye Faithful","m":"1O5l_5ig5yKJmo3nOPGUAYvp_sqQcOoeK","v":[["All voices","11zpnIKtD6dOMboUJ-cJHUV_J_PKbnyLr"],["Soprano","1haXjGSBK77kFR3-uA_5E37qq7RuLGYHy"],["Alto","1Jdnl3gZkLsh4a7KaqXtoBtqEmkFYoVhL"],["Tenor","1lBWLgjN_HnqlR5azSOsd4HRbAVURSp6m"],["Bass","1cLjDMN9ISz98m7NxsLrbEPvnVyTDgMsa"]],"y":null},
+"O Little Town of Bethlehem":{"t":"O Little Town of Bethlehem","m":"1wQokk5V80mJdylZxDN7M_znECkfJcmRo","v":[["Melody","1QzwAYpmRzTmfHAhjJ-ItGbiSgi6UNUte"]],"y":"yM9ALXiAgUk"},
+"On This Day O Beautiful Mother":{"t":"On This Day, O Beautiful Mother","m":"12SzYvqTV7ZyWT5BgrGmBXmr8vXVmp8D8","v":[["Melody","1svn0XjUOeP4SOI_xMnFSFK3knNEue01v"]],"y":"x18UfKCnli4"},
+"Praise Her with a Flower":{"t":"Praise Her with a Flower","m":"1vYcJjKROy_XR8h299qfQyzDj0PtT1UWc","v":[["All voices","19qWDWehGWVqA4MnVqTDs65dCJkDnu4Nk"],["Upper voice","1HjkrAbB5pmr1pr9e1kaR--tV8zm5tN4V"],["Lower voice","1_wslKCnBtJBH1zlxnMk9N1rxCjVsp1dE"]],"y":"VXz5jez_qmE"},
+"The First Noel":{"t":"The First Noel","m":"11HCjOxeNmNn7dUvQL2yqjVUQNX-68tVN","v":[["All voices","1xAXoB6HsnQYbNwZPoKpagmYDsxd4vV53"],["Soprano","1Uq6RGrQ46Z5WYPZwwVx6UgsIVOZ-ShUV"],["Alto","1phZ2RNuO0_5LBmcdve1SCelgFSA_MmCt"],["Tenor","1-pjsorti5z2E5BHRzOLoY8QFU4i5DR39"],["Bass","1D1vkhpakdAeR6advPJteYm0Ja7BKODaI"]],"y":"D5uud2fjtoo"},
+"We Three Kings":{"t":"We Three Kings","m":"1UQXJbG64LDum4Us7PpU0mRZ67WUnDXuG","v":[["Melody","1NZrLZ3xfVWLhVOY64PXIQQOxiyjJ8W1F"]],"y":"yvn3hOc_g2I"}},
 "days":[{"d":"2026-12-25","n":"Christmas Day","sheet":"1BrSkzuiW7Eo6ICH05fTo_Nj4mN_otz9F","s":[["Entrance","O Come All Ye Faithful"],["Offertory","Angels We Have Heard on High"],["Communion 1","Mary's Boy Child"],["Communion 2","Away in a Manger"],["Thanksgiving","Hark The Herald Angels Sing"],["Recessional","Joy to the World"],["Post-Mass","Feliz Navidad"]]},
 {"d":"2026-12-27","n":"Holy Family","sheet":"1vTmfpXLpAKpp08VZKV-X-youlAFBMClf","s":[["Entrance","O Come All Ye Faithful"],["Offertory","Angels We Have Heard on High"],["Communion 1","Mary's Boy Child"],["Communion 2","God Rest You Merry Gentlemen"],["Thanksgiving","The First Noel"],["Recessional","Joy to the World"]]},
 {"d":"2027-01-01","n":"Mary, Mother of God","sheet":"1KqakB4pcznnsYEGzrrPVNdTLabIiCvhf","s":[["Entrance","On This Day O Beautiful Mother"],["Offertory","Praise Her with a Flower"],["Communion 1","Daily Daily Sing to Mary"],["Communion 2","Away in a Manger"],["Thanksgiving","O Little Town of Bethlehem"],["Recessional","Mary Is Our Queen"]]},
@@ -75,7 +76,7 @@ function draw(){
  $('days').innerHTML=D.days.map(x=>`<button data-d="${x.d}" aria-pressed="${x.d===day}">${fmt(x.d,{day:'numeric',month:'short'})} · ${x.n}</button>`).join('');
  const x=D.days.find(q=>q.d===day),p=D.psalms.find(q=>q.d===day);
  $('out').innerHTML=`<section><div class="head"><div><h2>${x.n}</h2><p>${fmt(x.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>${link('Open the Mass song sheet',file(x.sheet),'sheet')}</div></section>
- <section><h2>Practice videos</h2><p><b>${x.n}, ${sm(x.d)}: ${x.s.length} songs in Mass order.</b> Tap your voice under a song to play its video.</p>${x.s.map(([slot,k],i)=>{const s=D.songs[k];return `<article><div><small>${slot}${also(k)}</small><h3>${i+1}. ${s.t}</h3></div><div class="row">${s.v.map(([v,f])=>link('▶︎ '+v,file(f))).join('')}${s.y?link('▶︎ YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
+ <section><h2>Practice videos</h2><p><b>${x.n}, ${sm(x.d)}: ${x.s.length} songs in Mass order.</b> Tap your voice under a song to play its video.</p><p><b>Musicians:</b> tap ♪︎ Piano MP3 to hear the melody with piano, no singing.</p>${x.s.map(([slot,k],i)=>{const s=D.songs[k];return `<article><div><small>${slot}${also(k)}</small><h3>${i+1}. ${s.t}</h3></div><div class="row">${s.v.map(([v,f])=>link('▶︎ '+v,file(f))).join('')}${s.m?link('♪︎ Piano MP3',file(s.m),'mp3'):''}${s.y?link('▶︎ YouTube','https://youtu.be/'+s.y):''}</div></article>`}).join('')}</section>
  <section><h2>Cantor duty</h2><p><b>${x.n}, ${sm(x.d)}</b></p>${p?`<article><div><small>Responsorial psalm, Year B</small><h3>Psalm ${p.p}</h3></div><div class="row">${link('Score',file(p.score))}${link('▶︎ Short video',file(p.short))}${link('▶︎ Full video, as at Mass',file(p.full))}</div></article>`:'<article><p>The psalm for this Mass is not ready yet.</p></article>'}</section>`;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('#out .row a');if(a){document.querySelectorAll('.mine').forEach(x=>x.classList.remove('mine'));a.classList.add('mine');return}const b=e.target.closest('button');if(!b)return;day=b.dataset.d;try{history.replaceState(null,'','#'+day)}catch{}draw();document.querySelector(`[data-d="${day}"]`).focus()});
