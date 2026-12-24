@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The #2 furniture seller that loses money | Lynn Truong</title>
+<meta name="description" content="A Power BI story: in the Superstore data, Tables are a top furniture seller but lose money. Interactive charts, DAX measures and a recommendation."/>
+<meta property="og:title" content="The #2 furniture seller that loses money | Lynn Truong"/>
+<meta property="og:description" content="A Power BI story: in the Superstore data, Tables are a top furniture seller but lose money. Interactive charts, DAX measures and a recommendation."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Lynn Truong</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><div class="story"><p class="small"><a href="../data.html">All data stories</a></p><h1>The #2 furniture seller that loses money</h1><p class="lead">Tables look like a success on a sales report. On a profit report, they are the biggest problem in the store.</p></div></div></div>
+<section style="padding-top:20px"><div class="wrap"><div class="story">
+<p class="note"><strong>Practice project.</strong> This uses the Superstore sample dataset (9,426 order lines, 2014 to 2017). It is not client data.</p>
+<h2>The question</h2>
+<p>The store sold $8.95M and kept $1.31M as profit, a margin of 14.7%. But almost half of all order lines, 48%, were sold at a loss. So where is the money going?</p>
+<h2>What the data says</h2>
+<p>Start with Sales, then switch to Profit. Watch where Tables go.</p>
+<div class="box">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+    <label>Region<select id="region"><option value="">All regions</option><option>Central</option><option>East</option><option>South</option><option>West</option></select></label>
+    <label>Department<select id="dept"><option value="">All departments</option><option selected>Furniture</option><option>Office Supplies</option><option>Technology</option></select></label>
+  </div>
+  <div class="seg" id="seg" role="group" aria-label="Choose a measure"><button type="button" data-key="sales" aria-pressed="true">Sales</button><button type="button" data-key="profit" aria-pressed="false">Profit</button><button type="button" data-key="margin" aria-pressed="false">Margin</button></div>
+  <p class="chart-title" id="ct" aria-live="polite">Loading the data...</p>
+  <div class="bars" id="cats"></div>
+  <p class="small">Red means the category lost money.</p>
+  <details><summary>See the numbers as a table</summary><div class="scroll" id="tbl"></div></details>
+</div>
+<p>Furniture is 35.5% of sales but only 13.5% of profit. Two categories pull it down: Tables lost $72.5K and Bookcases lost $7.7K.</p>
+<h2>Look closer: it's in the delivery</h2>
+<p>Split Furniture by how it was shipped, and nearly all of the weakness sits in one place.</p>
+<div class="box"><p class="chart-title">Furniture profit margin by ship mode</p><div class="bars" id="ship"></div></div>
+<p>Furniture sent by delivery truck is 28.3% of the whole store's sales, and just 4.5% of its profit.</p>
+<p>It is tempting to blame the truck. I wouldn't, not yet. Trucks carry the big, bulky items, so the real cause could be price, discount or product cost. The chart tells me <em>where</em> to look. It doesn't tell me <em>why</em>.</p>
+<h2>What I would do</h2>
+<p>Pause any promotion on Tables and Bookcases until the category manager has checked three things: the discount given, the product cost, and who pays for delivery.</p>
+<p>The prize is easy to size. If those two categories only broke even, total profit would rise by about $80K, or 6.1%, without selling one more item.</p>
+<p>The number to watch is <strong>profit per table sold</strong>, not tables sold.</p>
+<h2>The Power BI part</h2>
+<details><summary>The DAX measures</summary>
+<pre>Total Sales = SUM ( Orders[Sales] )
+Total Profit = SUM ( Orders[Profit] )
+Profit Margin % = DIVIDE ( [Total Profit], [Total Sales] )
+
+% Loss-making Lines =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Orders ), Orders[Profit] &lt; 0 ),
+    COUNTROWS ( Orders )
+)
+
+% of Profit =
+DIVIDE (
+    [Total Profit],
+    CALCULATE ( [Total Profit], ALLSELECTED ( Orders ) )
+)</pre>
+<p>DIVIDE is safer than "/" because it returns a blank when the bottom number is zero, instead of an error.</p></details>
+<details><summary>What to be careful about</summary>
+<p>Order dates are uneven, with very little in the first half of 2015 and 2016, and March to May 2017 missing. So I don't claim any growth or decline. Returns are kept in a separate table and are not taken off these figures.</p></details>
+
+<h2>Got a question like this about your own numbers?</h2>
+<p>That is my favourite kind of email.</p>
+<div class="btns"><a class="btn" href="../index.html#contact">Get in touch</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span>Marketing &amp; client analytics, content strategy, applied AI &amp; data. Singapore.</span><a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<script src="../assets/site.js"></script>
+<script>
+fetch("../data/superstore.json").then(r=>r.json()).then(({rows})=>{
+  let key="sales";const $=id=>document.getElementById(id);
+  const sum=(list,by)=>{const m={};list.forEach(r=>{const o=m[r[by]]??=[0,0,0,0];for(let i=0;i<4;i++)o[i]+=r[4+i]});return Object.entries(m).map(([name,[s,p,n,l]])=>({name,s,p,n,l,m:p/s*100}))};
+  function draw(){
+    const g=$("region").value,d=$("dept").value;
+    const c=sum(rows.filter(r=>(!g||r[2]===g)&&(!d||r[0]===d)),1);
+    const f=key==="margin"?site.pct:site.money,v=o=>key==="sales"?o.s:key==="profit"?o.p:o.m;
+    c.sort((a,b)=>v(b)-v(a));
+    const lose=c.filter(o=>o.p<0),kind={sales:"Sales",profit:"Profit",margin:"Profit margin"}[key];
+    $("ct").textContent=kind+" by category, "+(d||"all departments")+", "+(g||"all regions")+". "+(lose.length?lose.length+" of "+c.length+" lost money.":"None lost money.");
+    site.bars($("cats"),c.map(o=>({name:o.name,value:v(o),flag:o.p<0&&key!=="sales",tip:"Sales "+site.money(o.s)+", profit "+site.money(o.p)+", "+site.pct(o.l/o.n*100)+" of lines sold at a loss"})),f);
+    site.table($("tbl"),["Category","Sales","Profit","Margin","Lines at a loss"],c.map(o=>[o.name,site.money(o.s),site.money(o.p),site.pct(o.m),site.pct(o.l/o.n*100)]));
+  }
+  site.segment($("seg"),k=>{key=k;draw()});["region","dept"].forEach(i=>$(i).addEventListener("change",draw));draw();
+  site.bars($("ship"),sum(rows.filter(r=>r[0]==="Furniture"),3).sort((a,b)=>b.m-a.m).map(o=>({name:o.name,value:o.m,flag:o.name==="Delivery Truck",tip:"Sales "+site.money(o.s)+", profit "+site.money(o.p)})),site.pct);
+}).catch(()=>{document.getElementById("ct").textContent="The chart data could not load. Please refresh the page."});
+</script>
+</body>
+</html>

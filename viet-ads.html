@@ -4,21 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Viết Ads: Lynn Truong</title>
+  <meta name="description" content="Viết Ads: posts on the craft of advertising copy by Lynn Truong."/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg: #0E0E0E;
-      --surface: #161616;
-      --card: #1C1C1C;
-      --accent: #C8A96E;
-      --accent2: #7B4F2E;
-      --text: #F0EDE6;
-      --muted: #888880;
-      --border: #2A2A2A;
-    }
-
+    
     html { scroll-behavior: smooth; }
 
     body {
@@ -29,100 +20,6 @@
       line-height: 1.7;
     }
 
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 20px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(14,14,14,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-      text-decoration: none;
-    }
-
-    .nav-right { display: flex; align-items: center; gap: 24px; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-    .lang-toggle {
-      display: flex; align-items: center;
-      background: rgba(200,169,110,0.1);
-      border: 1px solid var(--accent);
-      border-radius: 100px;
-      padding: 4px; gap: 2px;
-    }
-
-    .lang-btn {
-      padding: 5px 14px;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      transition: all 0.2s;
-    }
-    .lang-btn.active { background: var(--accent); color: #0E0E0E; }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-      background: none;
-      border: none;
-    }
-    .hamburger span {
-      display: block; width: 24px; height: 2px;
-      background: var(--accent); border-radius: 2px;
-      transition: all 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 65px; left: 0; right: 0;
-      background: rgba(14,14,14,0.98);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 99;
-      padding: 24px;
-      flex-direction: column;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover, .mobile-menu a.active { color: var(--accent); }
 
     .section-label {
       font-size: 0.7rem;
@@ -134,8 +31,8 @@
 
     /* PAGE HERO */
     .page-hero {
-      padding: 140px 48px 64px;
-      background: var(--bg);
+      padding: 72px 48px 56px;
+      background: var(--warm);
       position: relative;
       overflow: hidden;
     }
@@ -179,7 +76,7 @@
     .join-cta {
       margin-top: 40px;
       padding: 28px 32px;
-      background: linear-gradient(135deg, #1A1A1A 0%, #232323 100%);
+      background: var(--tint);
       border: 1px solid var(--accent);
       border-radius: 12px;
       display: flex;
@@ -207,7 +104,7 @@
       display: inline-block;
       padding: 14px 32px;
       background: var(--accent);
-      color: #0E0E0E;
+      color: #fff;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
@@ -310,77 +207,33 @@
       margin-right: auto;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--bg);
-    }
-    footer p { color: var(--muted); font-size: 0.8rem; }
-
-    .back-to-top {
-      position: fixed; bottom: 32px; right: 32px;
-      width: 44px; height: 44px;
-      background: var(--accent); color: #0E0E0E;
-      border: none; border-radius: 50%;
-      font-size: 1.2rem; cursor: pointer;
-      display: none; align-items: center; justify-content: center;
-      z-index: 99; transition: opacity 0.2s; text-decoration: none;
-    }
-    .back-to-top:hover { opacity: 0.85; }
-    .back-to-top.visible { display: flex; }
 
     @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .page-hero { padding: 100px 24px 48px; }
+      .page-hero { padding: 56px 24px 40px; }
       .post-block { padding: 40px 24px; }
       .join-cta { padding: 24px; flex-direction: column; align-items: flex-start; }
       .join-cta .btn { width: 100%; text-align: center; }
       .cta-section { padding: 56px 24px; }
-      footer { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css"/>
+  <style>.page-hero h1{color:var(--text)}.page-hero>*,.story-block,.practice-item,.post-block{margin-left:auto;margin-right:auto}.page-hero>*{max-width:1100px!important}.post-body,.story-text p,.practice-text p{color:#4A3D33}</style>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
-    <a href="/" class="nav-logo">Lynn Truong</a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="/#about" data-en="About" data-vi="Về Tôi">About</a></li>
-        <li><a href="/#work" data-en="Work" data-vi="Dự Án">Work</a></li>
-        <li><a href="best-practices.html" data-en="Best Practices" data-vi="Best Practices">Best Practices</a></li>
-        <li><a href="narratives.html" data-en="Narratives" data-vi="Narratives">Narratives</a></li>
-        <li><a href="viet-ads.html" class="active" data-en="Viết Ads" data-vi="Viết Ads">Viết Ads</a></li>
-        <li><a href="/#services" data-en="Services" data-vi="Dịch Vụ">Services</a></li>
-        <li><a href="/#contact" data-en="Contact" data-vi="Liên Hệ">Contact</a></li>
-      </ul>
-      <div class="lang-toggle">
-        <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btnVI" onclick="setLang('vi')">VI</button>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+  
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/#about" data-en="About" data-vi="Về Tôi">About</a>
-    <a href="/#work" data-en="Work" data-vi="Dự Án">Work</a>
-    <a href="best-practices.html" data-en="Best Practices" data-vi="Best Practices">Best Practices</a>
-    <a href="narratives.html" data-en="Narratives" data-vi="Narratives">Narratives</a>
-    <a href="viet-ads.html" class="active" data-en="Viết Ads" data-vi="Viết Ads">Viết Ads</a>
-    <a href="/#services" data-en="Services" data-vi="Dịch Vụ">Services</a>
-    <a href="/#contact" data-en="Contact" data-vi="Liên Hệ">Contact</a>
-  </div>
-
-  <!-- BACK TO TOP -->
-  <a href="#" class="back-to-top" id="backToTop">↑</a>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Lynn Truong</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="index.html" data-vi="Trang chủ">Home</a><a href="analytics.html" data-vi="Phân tích Meta Ads">Client Analytics</a><a href="content.html" aria-current="page" data-vi="Chiến lược nội dung">Content Strategy</a><a href="data.html" data-vi="AI &amp;amp; Data">AI &amp; Data Stories</a><a href="index.html#contact" data-vi="Liên hệ">Contact</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></div>
+</div></header>
+<main id="main">
+<!-- BACK TO TOP -->
+  
 
   <!-- PAGE HERO -->
   <div class="page-hero">
@@ -670,35 +523,10 @@ Mỗi nét trên tấm thiệp này được làm bằng tay, từng sợi giấ
     <a href="https://www.facebook.com/share/g/17jusGm224/?mibextid=wwXIfr" target="_blank" class="btn" data-en="Join Viết Ads on Facebook →" data-vi="Vào Nhóm Viết Ads →">Join Viết Ads on Facebook →</a>
   </div>
 
-  <footer>
-    <p data-en="© 2026 Lynn Truong. Vietnamese Copywriter, Content Strategist &amp; Meta Ads Specialist. Singapore." data-vi="© 2026 Lynn Truong. Chuyên Viết Content, Chiến Lược Nội Dung &amp; Quảng Cáo Meta. Singapore.">© 2026 Lynn Truong. Vietnamese Copywriter, Content Strategist &amp; Meta Ads Specialist. Singapore.</p>
-    <p style="color: var(--muted); font-size: 0.75rem;"><a href="/" style="color:var(--accent); text-decoration:none;" data-en="← Back to Home" data-vi="← Về Trang Chủ">← Back to Home</a></p>
-  </footer>
+  </main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span data-vi="Phân tích marketing, chiến lược nội dung, ứng dụng AI &amp;amp; data. Singapore.">Marketing &amp; client analytics, content strategy, applied AI &amp; data. Singapore.</span><a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></div></div>
 
-  <script>
-    let currentLang = 'en';
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
-      document.getElementById('btnVI').classList.toggle('active', lang === 'vi');
-      document.querySelectorAll('[data-en]').forEach(el => {
-        const text = el.getAttribute('data-' + lang);
-        if (text !== null && text !== '') el.innerHTML = text;
-      });
-    }
-
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-
-    const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('visible', window.scrollY > 400);
-    });
-  </script>
+  <script src="assets/site.js"></script>
 
 </body>
 </html>
