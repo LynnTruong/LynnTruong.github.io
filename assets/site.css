@@ -103,17 +103,9 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 .story h2{margin-top:52px;font-size:1.7rem}
 .story .box{margin:22px 0}
 
-/* footer: uses the menu bar colours */
-.foot{background:var(--menu);color:var(--menu-soft);padding:44px 0;font-size:.95rem}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:flex-end}
-.foot .wrap>div:first-child{flex:1 1 440px;max-width:680px}
-.foot .foot-name{font:700 1.35rem var(--serif);color:var(--menu-text);margin:0 0 12px}
-.foot-line{list-style:none;margin:0;padding:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:6px 0}
-.foot-line li{padding:0 14px;margin-left:-1px;border-left:1px solid var(--menu-line);line-height:1.4}
-.foot-line{margin-left:-14px;clip-path:inset(0 0 0 14px)}
-.foot-links{display:flex;gap:22px;align-items:center}
-.foot-links a{color:var(--menu-text);padding:6px 0}
-.foot :focus-visible{outline-color:var(--menu-line)}
+/* footer */
+.foot{border-top:1px solid var(--border);background:var(--warm);padding:32px 0;font-size:.9rem;color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:920px){
   .burger{display:block}
@@ -126,3 +118,6 @@ label{font-size:.9rem;font-weight:600;display:block}label select,label input{mar
 }
 @media(max-width:600px){.nums.three{grid-template-columns:1fr}.nums.three>div+div{border-left:0;border-top:1px solid var(--border)}.time li{grid-template-columns:1fr;gap:4px}.box{padding:20px}.nums>div{padding:20px 14px}.nums b{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* LinkedIn headline in the footer */
+.foot-line{flex:0 1 620px}
