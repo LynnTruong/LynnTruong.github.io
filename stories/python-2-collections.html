@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: collections, explained with ad data | Lynn Truong</title>
+<meta name="description" content="Python lists, tuples, sets and dictionaries explained with one ad campaign: daily clicks, promo dates, returning buyers and ROAS by ad set."/>
+<meta property="og:title" content="Python for ads: collections, explained with ad data | Lynn Truong"/>
+<meta property="og:description" content="Python lists, tuples, sets and dictionaries explained with one ad campaign: daily clicks, promo dates, returning buyers and ROAS by ad set."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 2 of 6</p><h1>Python for ads: collections, explained with ad data</h1><p class="lead">One number fits in a variable. A week of clicks, a customer list or a campaign's stats need a collection. Every example follows one made-up campaign, the Year-End Sale, in its first week.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html">1. The basics</a></li><li><a href="python-2-collections.html" aria-current="page">2. Collections</a></li><li><a href="python-3-decisions-loops.html">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html">4. Functions and errors</a></li><li><a href="python-5-libraries.html">5. Libraries</a></li><li><a href="python-6-debugging-testing.html">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers and names are made-up examples for practice, not a real campaign.</p>
+<div class="pick">
+<h2>Which collection should you use?</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th>List <code>[ ]</code></th><th>Tuple <code>( )</code></th><th>Set <code>{ }</code></th><th>Dictionary <code>{key: value}</code></th></tr>
+<tr><td>Keeps order</td><td class="y">✅</td><td class="y">✅</td><td class="n">❌</td><td class="y">✅</td></tr>
+<tr><td>Can change</td><td class="y">✅</td><td class="n">❌</td><td class="y">✅</td><td class="y">✅</td></tr>
+<tr><td>Allows duplicates</td><td class="y">✅</td><td class="y">✅</td><td class="n">❌</td><td>Values yes, keys no</td></tr>
+<tr><td>Get an item by</td><td>Position <code>[0]</code></td><td>Position <code>[0]</code></td><td>Can't, only check <code>in</code></td><td>Key <code>["spend"]</code></td></tr>
+<tr><td>Ad example</td><td>A week of daily clicks</td><td>Xmas promo dates</td><td>Unique buyers</td><td>The campaign's stats</td></tr>
+</table>
+</div>
+<div class="guide">
+<div>Need a running series you add to? → <b>list</b></div>
+<div>Need a record that must not change? → <b>tuple</b></div>
+<div>Need unique items or the overlap of two groups? → <b>set</b></div>
+<div>Need to look a value up by its name? → <b>dictionary</b></div>
+</div>
+</div>
+
+<div class="rules">
+<div>
+
+<div class="rule"><span class="label">List</span><b>An ordered list you can grow.</b> <code>.append()</code> adds one item at the end. <code>len()</code> counts, <code>sum()</code> adds up.
+<pre><span class="c"># Year-End Sale, week 1: clicks per day, Mon to Sat</span>
+daily_clicks = [120, 95, 140, 110, 130, 150]
+daily_clicks.append(160)    <span class="c"># Sunday comes in</span>
+print(daily_clicks)
+<span class="o">[120, 95, 140, 110, 130, 150, 160]</span>
+print(len(daily_clicks), sum(daily_clicks))
+<span class="o">7 905</span>
+print(round(sum(daily_clicks) / len(daily_clicks), 1)) <span class="c"># avg/day</span>
+<span class="o">129.3</span></pre></div>
+
+<div class="rule"><span class="label">Indexing</span><b>Counting starts at 0.</b> <code>[-1]</code> is the last item. A slice <code>[5:]</code> runs from position 5 to the end.
+<pre>print(daily_clicks[0], daily_clicks[-1])   <span class="c"># Mon, Sun</span>
+<span class="o">120 160</span>
+print(daily_clicks[5:])     <span class="c"># the weekend</span>
+<span class="o">[150, 160]</span>
+print(sorted(daily_clicks, reverse=True))
+<span class="o">[160, 150, 140, 130, 120, 110, 95]</span></pre></div>
+
+<div class="rule"><span class="label">Tuple</span><b>A fixed record.</b> A promo's name and dates are agreed once and belong together, so lock them in a tuple. Unpack it into variables.
+<pre>xmas_promo = ("Xmas promo", "2026-12-14", "2026-12-25")
+name, start, end = xmas_promo
+print(f"{name}: {start} to {end}")
+<span class="o">Xmas promo: 2026-12-14 to 2026-12-25</span>
+xmas_promo[2] = "2026-12-31"   <span class="c"># extend it by mistake?</span>
+<span class="o">TypeError: 'tuple' object does not support item assignment</span></pre></div>
+
+</div>
+<div>
+
+<div class="rule"><span class="label">Set</span><b>Unique items, and group maths.</b> Duplicates vanish. <code>&amp;</code> = in both, <code>-</code> = in the first only, <code>|</code> = in either.
+<pre>nov_buyers = {"ana", "ben", "chloe", "dev"}
+dec_buyers = {"ben", "dev", "ema"}
+print(sorted(nov_buyers &amp; dec_buyers))  <span class="c"># came back</span>
+<span class="o">['ben', 'dev']</span>
+print(sorted(dec_buyers - nov_buyers))  <span class="c"># new in Dec</span>
+<span class="o">['ema']</span>
+print(len(nov_buyers | dec_buyers))     <span class="c"># all buyers</span>
+<span class="o">5</span></pre></div>
+
+<div class="rule"><span class="label">Dictionary</span><b>Look values up by name, not by position.</b> Add a key by assigning to it.
+<pre><span class="c"># week 1 stats: clicks = sum(daily_clicks)</span>
+campaign = {"name": "Year-End Sale", "spend": 350.50, "clicks": 905}
+print(campaign["clicks"])
+<span class="o">905</span>
+campaign["revenue"] = 1402.0
+print(campaign["revenue"] / campaign["spend"])  <span class="c"># ROAS</span>
+<span class="o">4.0</span></pre></div>
+
+<div class="rule"><span class="label">.get()</span><b>Ask safely for a key that may be missing.</b> <code>[ ]</code> crashes; <code>.get()</code> returns a fallback.
+<pre>campaign["ctr"]
+<span class="o">KeyError: 'ctr'</span>
+print(campaign.get("ctr", "not tracked"))
+<span class="o">not tracked</span></pre></div>
+
+<div class="rule upnext"><span class="label">Next up</span><b>"Flag every day with fewer than 100 clicks."</b> In week 1 that's Tuesday (95). A loop with an <code>if</code> finds it by walking through the list one day at a time.</div>
+
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>Which ad set wins on ROAS, in 3 lines.</b>
+<pre><span class="c"># ROAS by ad set inside the Year-End Sale</span>
+roas = {"Prospecting": 2.1, "Retargeting": 5.4, "Lookalike": 3.2}
+best = max(roas, key=roas.get)
+print(f"Best ROAS: {best} at {roas[best]}x")
+<span class="o">Best ROAS: Retargeting at 5.4x</span>
+print(sorted(roas, key=roas.get, reverse=True))   <span class="c"># ranked</span>
+<span class="o">['Retargeting', 'Lookalike', 'Prospecting']</span></pre>
+<p>Three common slips: <code>{}</code> is an empty <i>dictionary</i> (use <code>set()</code> for an empty set), <code>daily_clicks[1]</code> is Tuesday, not Monday, and a set has no order, so sort it before you print it in a report.</p>
+</div>
+
+<div class="btns"><a class="btn" href="python-3-decisions-loops.html">Next: decisions and loops</a><a class="btn ghost" href="python-1-basics.html">Back: the basics</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>
