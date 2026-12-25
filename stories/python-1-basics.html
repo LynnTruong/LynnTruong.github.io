@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: the basics, explained with ad metrics | Lynn Truong</title>
+<meta name="description" content="Python basics with ad metrics: variables, types, CTR and ROAS in one line each, f-strings and rounding. Every example shows its real output."/>
+<meta property="og:title" content="Python for ads: the basics, explained with ad metrics | Lynn Truong"/>
+<meta property="og:description" content="Python basics with ad metrics: variables, types, CTR and ROAS in one line each, f-strings and rounding. Every example shows its real output."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 1 of 6</p><h1>Python for ads: the basics, explained with ad metrics</h1><p class="lead">If you can read a campaign report, you can read these. Each rule has a tiny example and its real output.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html" aria-current="page">1. The basics</a></li><li><a href="python-2-collections.html">2. Collections</a></li><li><a href="python-3-decisions-loops.html">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html">4. Functions and errors</a></li><li><a href="python-5-libraries.html">5. Libraries</a></li><li><a href="python-6-debugging-testing.html">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers are made-up examples for practice, not a real campaign.</p>
+<div class="rules">
+<div>
+
+<div class="rule"><span class="label">Variables</span><b>A variable is a labelled box.</b> <code>=</code> puts a value in it. Use clear snake_case names.
+<pre>campaign = "Year-End Sale"
+spend = 350.50
+clicks = 1200
+is_active = True</pre></div>
+
+<div class="rule"><span class="label">Types</span><b>The type decides what you can do with a value.</b>
+<table>
+<tr><th>Type</th><th>Holds</th><th>Ad example</th></tr>
+<tr><td><code>int</code></td><td>Whole numbers</td><td><code>clicks = 1200</code></td></tr>
+<tr><td><code>float</code></td><td>Decimals</td><td><code>spend = 350.50</code></td></tr>
+<tr><td><code>str</code></td><td>Text, in quotes</td><td><code>campaign = "Year-End Sale"</code></td></tr>
+<tr><td><code>bool</code></td><td>True or False</td><td><code>is_active = True</code></td></tr>
+</table>
+<pre>print(type(spend))
+<span class="o">&lt;class 'float'&gt;</span></pre></div>
+
+<div class="rule"><span class="label">Maths</span><b>Your KPIs are one line each.</b> <code>/</code> always gives a decimal. <code>//</code> keeps the whole part, <code>%</code> the remainder, <code>**</code> is power.
+<pre>impressions = 48000
+revenue = 1402.0
+ctr = clicks / impressions * 100
+roas = revenue / spend
+print(ctr, roas)
+<span class="o">2.5 4.0</span>
+
+campaign_days = 45
+print(campaign_days / 7)    <span class="c"># weeks</span>
+<span class="o">6.428571428571429</span>
+print(campaign_days // 7)   <span class="c"># full weeks</span>
+<span class="o">6</span>
+print(campaign_days % 7)    <span class="c"># days left over</span>
+<span class="o">3</span>
+print(100 * 2 ** 3)         <span class="c"># $100 budget doubled 3 times</span>
+<span class="o">800</span></pre></div>
+
+<div class="rule"><span class="label">f-strings</span><b>Turn numbers into a readable report line.</b> <code>:.2f</code> = 2 decimals, <code>:,</code> = thousands comma.
+<pre>print(f"CTR: {ctr:.2f}% | ROAS: {roas:.1f}x | Spend: ${spend:,.2f}")
+<span class="o">CTR: 2.50% | ROAS: 4.0x | Spend: $350.50</span></pre></div>
+
+</div>
+<div>
+
+<div class="rule"><span class="label">Compare</span><b>A comparison answers yes or no.</b> <code>and</code> needs both true, <code>or</code> needs one.
+<pre>print(roas >= 3 and ctr > 3)
+<span class="o">False</span>
+print(roas >= 3 or ctr > 3)
+<span class="o">True</span></pre></div>
+
+<div class="rule"><span class="label">= vs ==</span><b>One <code>=</code> stores. Two <code>==</code> asks.</b>
+<pre>target_roas = 4.0          <span class="c"># stores</span>
+print(roas == target_roas) <span class="c"># asks</span>
+<span class="o">True</span></pre></div>
+
+<div class="rule"><span class="label">Casting</span><b>Numbers from a file or a form arrive as text.</b> Convert before doing maths.
+<pre>clicks_csv = "1200"
+print(clicks_csv + 1)
+<span class="o">TypeError: can only concatenate str (not "int") to str</span>
+print(int(clicks_csv) + 1)
+<span class="o">1201</span></pre></div>
+
+<div class="rule"><span class="label">Decimals</span><b>Decimals are not exact.</b> Round before you report money or rates.
+<pre>print(0.1 + 0.2)
+<span class="o">0.30000000000000004</span>
+print(round(0.1 + 0.2, 2))
+<span class="o">0.3</span></pre></div>
+
+<div class="rule upnext"><span class="label">Next up</span><b>"Which customers will buy again in December?"</b> That's machine learning (classification). A model predicts the chance; these same basics turn it into a decision.
+<pre>prob = 0.72                    <span class="c"># from the model</span>
+will_buy_again = prob >= 0.5   <span class="c"># bool + comparison</span>
+print(f"{prob:.0%} likely to buy again: {will_buy_again}")
+<span class="o">72% likely to buy again: True</span></pre></div>
+
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>Seasonality, year over year, in 4 lines.</b>
+<pre>dec_sales_2025 = 48000
+dec_sales_2026 = 55200
+growth = (dec_sales_2026 - dec_sales_2025) / dec_sales_2025 * 100
+print(f"December sales grew {growth:.1f}% year over year")
+<span class="o">December sales grew 15.0% year over year</span></pre>
+<p>Three common slips: <code>if x = 5:</code> (use <code>==</code>), <code>true</code> (it's <code>True</code>), and maths on text before <code>int()</code> or <code>float()</code>.</p>
+</div>
+
+<div class="btns"><a class="btn" href="python-2-collections.html">Next: collections</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>

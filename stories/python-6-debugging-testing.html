@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: debugging and testing, explained with ad data | Lynn Truong</title>
+<meta name="description" content="How to read Python errors, write assert tests and ask an AI tutor sharper questions, explained with ad data."/>
+<meta property="og:title" content="Python for ads: debugging and testing, explained with ad data | Lynn Truong"/>
+<meta property="og:description" content="How to read Python errors, write assert tests and ask an AI tutor sharper questions, explained with ad data."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 6 of 6</p><h1>Python for ads: debugging and testing, explained with ad data</h1><p class="lead">AI can write the code. Reading the error, testing the answer and asking a sharper question are still my job. Same made-up Year-End Sale numbers.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html">1. The basics</a></li><li><a href="python-2-collections.html">2. Collections</a></li><li><a href="python-3-decisions-loops.html">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html">4. Functions and errors</a></li><li><a href="python-5-libraries.html">5. Libraries</a></li><li><a href="python-6-debugging-testing.html" aria-current="page">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers and names are made-up examples for practice, not a real campaign.</p>
+<div class="pick">
+<h2>Ways to use an AI tutor, and what you still check</h2>
+<div class="scroll">
+<table>
+<tr><th>Use it to</th><th>Ask it</th><th>You still check</th></tr>
+<tr><td>Explain</td><td>"Explain this line like I know Excel, not Python."</td><td>Can you say it back in your own words?</td></tr>
+<tr><td>Debug</td><td>Paste the error and the code: "What is the cause, and why?"</td><td>Does the fix change the cause, or hide it?</td></tr>
+<tr><td>Test</td><td>"Write 3 assert tests, including spend = 0."</td><td>Are the expected answers right?</td></tr>
+<tr><td>Refactor</td><td>"Make this shorter, same output."</td><td>Rerun the same tests</td></tr>
+<tr><td>Document</td><td>"Add a one-line docstring."</td><td>Does it describe what the code really does?</td></tr>
+</table>
+</div>
+<div class="guide">
+<div>Code crashes? → read the <b>last line</b> of the error first</div><div>No crash, wrong answer? → write an <b>assert</b> with the answer you expect</div><div>Text doesn't match? → check for spaces with <b>strip()</b></div><div>Code works but is messy? → <b>refactor</b>, then rerun the tests</div>
+</div>
+</div>
+
+<div class="rules">
+<div>
+<div class="rule"><span class="label">Errors</span><b>Read the error from the bottom.</b> The last line names the problem. Here: a typo, <code>impresions</code>.<pre>clicks = 905
+ctr = clicks / impresions * 100
+<span class="o">NameError: name 'impresions' is not defined</span></pre></div>
+<div class="rule"><span class="label">strip()</span><b>Silent bugs are worse than crashes.</b> An export adds spaces, the match fails, and nothing warns you.<pre>ad_set = " Retargeting "
+print(ad_set == "Retargeting")
+<span class="o">False</span>
+print(ad_set.strip() == "Retargeting")
+<span class="o">True</span></pre></div>
+<div class="rule"><span class="label">assert</span><b>A test is a known answer.</b> Silence means pass. A wrong answer stops with AssertionError.<pre>def calc_roas(revenue, spend):
+    return revenue / spend
+
+assert calc_roas(1402.0, 350.50) == 4.0
+assert calc_roas(820.0, 410.0) == 2.0
+print("All tests passed")
+<span class="o">All tests passed</span>
+assert calc_roas(100, 30) == 3.33   <span class="c"># forgot to round</span>
+<span class="o">AssertionError</span></pre></div>
+</div>
+<div>
+<div class="rule"><span class="label">Docstring</span><b>One line that says what the function is for.</b> It sits right under the <code>def</code> line, in triple quotes.<pre>def calc_roas(revenue, spend):
+    """Return on ad spend: revenue per $1 spent."""
+    return revenue / spend
+
+print(calc_roas.__doc__)
+<span class="o">Return on ad spend: revenue per $1 spent.</span></pre></div>
+<div class="rule"><span class="label">Refactor</span><b>Same answer, shorter code.</b> Prove it with a test before you delete the old version.<pre>daily_clicks = [120, 95, 140, 110, 130, 150, 160]
+total = 0
+for c in daily_clicks:
+    total = total + c
+assert total == sum(daily_clicks)   <span class="c"># same answer</span>
+print(sum(daily_clicks))
+<span class="o">905</span></pre></div>
+<div class="rule"><span class="label">Prompt</span><b>Ask sharper, get a fix you can check.</b> <div class="prompt"><i>Weak:</i> "Fix my code."<br>
+<b>Sharp:</b> "This function should return 4.0 for revenue 1402 and spend 350.50. It raises ZeroDivisionError when spend is 0. Make it return None instead, and add 2 assert tests."</div></div>
+<div class="rule upnext"><span class="label">Next up</span><b>"Which customers will buy again in December?"</b> Back to <a href="python-1-basics.html">part 1</a>'s question. That's machine learning, built on everything in this series.</div>
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>Fix, test, done.</b>
+<pre>def safe_roas(revenue, spend):
+    """ROAS rounded to 2 decimals; None when spend is 0."""
+    if spend == 0:
+        return None
+    return round(revenue / spend, 2)
+
+assert safe_roas(1402.0, 350.50) == 4.0
+assert safe_roas(500, 0) is None
+print("Ready for the weekly report")
+<span class="o">Ready for the weekly report</span></pre>
+<p>Three common slips: reading the first line of a long error instead of the last, accepting a fix without rerunning the tests, and comparing text that still has spaces from an export.</p>
+</div>
+
+<div class="btns"><a class="btn" href="cheap-clicks.html">See it used on a full story</a><a class="btn ghost" href="python-5-libraries.html">Back: libraries</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>

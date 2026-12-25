@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: libraries, explained with ad data | Lynn Truong</title>
+<meta name="description" content="Python datetime and NumPy explained with ad data: promo days, cost per click for a whole week, filters and totals by ad set."/>
+<meta property="og:title" content="Python for ads: libraries, explained with ad data | Lynn Truong"/>
+<meta property="og:description" content="Python datetime and NumPy explained with ad data: promo days, cost per click for a whole week, filters and totals by ad set."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 5 of 6</p><h1>Python for ads: libraries, explained with ad data</h1><p class="lead">Python comes with toolboxes. Import the one you need: datetime for the promo calendar, NumPy for maths on a whole week at once. Same made-up Year-End Sale as before.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html">1. The basics</a></li><li><a href="python-2-collections.html">2. Collections</a></li><li><a href="python-3-decisions-loops.html">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html">4. Functions and errors</a></li><li><a href="python-5-libraries.html" aria-current="page">5. Libraries</a></li><li><a href="python-6-debugging-testing.html">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers and names are made-up examples for practice, not a real campaign.</p>
+<div class="pick">
+<h2>Python list or NumPy array?</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th>Python list</th><th>NumPy array</th></tr>
+<tr><td>Maths on every item</td><td>Needs a loop</td><td>One line: <code>spend / clicks</code></td></tr>
+<tr><td><code>* 2</code> does</td><td>Repeats the list</td><td>Doubles every number</td></tr>
+<tr><td>Filter by a rule</td><td>Loop or comprehension</td><td><code>clicks[clicks &lt; 120]</code></td></tr>
+<tr><td>Built-in stats</td><td><code>sum()</code>, <code>max()</code></td><td><code>.mean()</code>, <code>.max()</code>, <code>.argmax()</code>, <code>.sum()</code></td></tr>
+<tr><td>Mixed types (text + numbers)</td><td class="y">✅</td><td class="n">❌</td></tr>
+</table>
+</div>
+<div class="guide">
+<div>Dates, weekdays, days left? → <b>datetime</b></div><div>Maths across many numbers? → <b>NumPy</b></div><div>A few mixed values? → a plain <b>list</b></div><div>A table with rows and columns? → a <b>2D array</b> and <code>axis</code></div>
+</div>
+</div>
+
+<div class="rules">
+<div>
+<div class="rule"><span class="label">datetime</span><b>Let Python count the calendar.</b> <code>+ 1</code> counts both the first and the last day. <code>%A</code> = weekday name.<pre>from datetime import date
+start = date(2026, 12, 14)
+end = date(2026, 12, 25)
+print((end - start).days + 1, "days of Xmas promo")
+<span class="o">12 days of Xmas promo</span>
+print(start.strftime("%A"))
+<span class="o">Monday</span>
+today = date(2026, 12, 17)
+print((end - today).days, "days to go")
+<span class="o">8 days to go</span></pre></div>
+<div class="rule"><span class="label">NumPy</span><b>Maths on the whole week at once.</b> <code>as np</code> is the short name everyone uses. Week 1 spend adds up to the $350.50 from <a href="python-2-collections.html">part 2</a>.<pre>import numpy as np
+clicks = np.array([120, 95, 140, 110, 130, 150, 160])
+spend = np.array([45, 40, 50, 48, 52, 55, 60.5])
+cpc = np.round(spend / clicks, 2)
+print(cpc)
+<span class="o">[0.38 0.42 0.36 0.44 0.4  0.37 0.38]</span>
+print(spend.sum())
+<span class="o">350.5</span></pre></div>
+<div class="rule"><span class="label">List vs array</span><b>Same symbol, different result.</b> <pre>daily_clicks = [120, 95, 140]
+print(daily_clicks * 2)
+<span class="o">[120, 95, 140, 120, 95, 140]</span>
+print(np.array(daily_clicks) * 2)
+<span class="o">[240 190 280]</span></pre></div>
+</div>
+<div>
+<div class="rule"><span class="label">Filter</span><b>Put the rule in the brackets.</b> Works on a second array of the same length too.<pre>print(clicks[clicks &lt; 120])
+<span class="o">[ 95 110]</span>
+days = np.array(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+print(days[clicks &lt; 120])
+<span class="o">['Tue' 'Thu']</span></pre></div>
+<div class="rule"><span class="label">Stats</span><b>Summary numbers in one call.</b> <code>.argmax()</code> gives the position of the highest value.<pre>print(clicks.mean().round(1), clicks.max())
+<span class="o">129.3 160</span>
+print(days[clicks.argmax()])
+<span class="o">Sun</span></pre></div>
+<div class="rule"><span class="label">axis</span><b>Tables: axis=0 totals each column, axis=1 each row.</b> Rows are ad sets, columns are Mon, Tue, Wed.<pre>clicks_by_set = np.array([[40, 30, 50],    <span class="c"># Prospecting</span>
+                          [60, 45, 70],    <span class="c"># Retargeting</span>
+                          [20, 20, 20]])   <span class="c"># Lookalike</span>
+print(clicks_by_set.sum(axis=0))  <span class="c"># per day</span>
+<span class="o">[120  95 140]</span>
+print(clicks_by_set.sum(axis=1))  <span class="c"># per ad set</span>
+<span class="o">[120 175  60]</span></pre></div>
+<div class="rule upnext"><span class="label">Next up</span><b>"The code ran, but is the answer right?"</b> Reading errors, testing, and asking AI sharper questions.</div>
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>Cheapest day to buy a click, in 2 lines.</b>
+<pre>cheapest = days[cpc.argmin()]
+print(f"Cheapest CPC: {cheapest} at ${cpc.min()}")
+<span class="o">Cheapest CPC: Wed at $0.36</span></pre>
+<p>Three common slips: using <code>np.</code> before <code>import numpy as np</code> (NameError), filtering a plain list with <code>[clicks &lt; 120]</code> (make it an array first), and <code>b = a</code> on an array, which shares the data: use <code>a.copy()</code> for a separate copy.</p>
+</div>
+
+<div class="btns"><a class="btn" href="python-6-debugging-testing.html">Next: debugging and testing</a><a class="btn ghost" href="python-4-functions-errors.html">Back: functions and errors</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>

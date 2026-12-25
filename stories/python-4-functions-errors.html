@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: functions and errors, explained with ad data | Lynn Truong</title>
+<meta name="description" content="Python functions, lambda, map and try/except explained with ad data, plus the six errors you will meet in a campaign export."/>
+<meta property="og:title" content="Python for ads: functions and errors, explained with ad data | Lynn Truong"/>
+<meta property="og:description" content="Python functions, lambda, map and try/except explained with ad data, plus the six errors you will meet in a campaign export."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 4 of 6</p><h1>Python for ads: functions and errors, explained with ad data</h1><p class="lead">Every account manager repeats the same rules: the ROAS formula, the scale-or-review call. A function writes the rule once. Error handling stops one bad row from breaking the whole report.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html">1. The basics</a></li><li><a href="python-2-collections.html">2. Collections</a></li><li><a href="python-3-decisions-loops.html">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html" aria-current="page">4. Functions and errors</a></li><li><a href="python-5-libraries.html">5. Libraries</a></li><li><a href="python-6-debugging-testing.html">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers and names are made-up examples for practice, not a real campaign.</p>
+<div class="pick">
+<h2>Which tool do you need?</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th><code>def</code> function</th><th><code>lambda</code></th><th><code>try / except</code></th></tr>
+<tr><td>What it is</td><td>A named rule you can reuse</td><td>A one-line rule with no name</td><td>A safety net for errors</td></tr>
+<tr><td>Length</td><td>Any</td><td>One expression</td><td>Wraps the risky lines</td></tr>
+<tr><td>Gives back a value</td><td class="y">✅</td><td class="y">✅</td><td>Whatever the except branch returns</td></tr>
+<tr><td>Ad example</td><td>ROAS for any campaign</td><td>Sort ad sets by ROAS</td><td>Spend is $0, so ROAS can't divide</td></tr>
+</table>
+</div>
+<div class="guide">
+<div>Same calculation in 2 or more places? → <b>def</b></div><div>A quick rule just for sorting? → <b>lambda</b></div><div>Data might be missing or messy? → <b>try / except</b></div><div>Need the result on the next line? → <b>return</b>, not print</div>
+</div>
+</div>
+
+<div class="rules">
+<div>
+<div class="rule"><span class="label">def</span><b>Write the formula once, call it anywhere.</b> <code>return</code> hands the answer back.<pre>def calc_roas(revenue, spend):
+    return revenue / spend
+
+print(calc_roas(1402.0, 350.50))
+<span class="o">4.0</span>
+print(calc_roas(820.0, 410.0))
+<span class="o">2.0</span></pre></div>
+<div class="rule"><span class="label">Arguments</span><b>A default value fills in when you don't give one.</b> Name the argument to change it: <code>decimals=1</code>.<pre>def calc_ctr(clicks, impressions, decimals=2):
+    return round(clicks / impressions * 100, decimals)
+
+print(calc_ctr(905, 41000))
+<span class="o">2.21</span>
+print(calc_ctr(905, 41000, decimals=1))
+<span class="o">2.2</span></pre></div>
+<div class="rule"><span class="label">return vs print</span><b>print only shows. return hands it back.</b> A function with no <code>return</code> gives <code>None</code>.<pre>def show_roas(revenue, spend):
+    print(revenue / spend)
+
+result = show_roas(1402.0, 350.50)
+<span class="o">4.0</span>
+print(result)
+<span class="o">None</span></pre></div>
+</div>
+<div>
+<div class="rule"><span class="label">lambda</span><b>A tiny rule for sorting.</b> <code>item[1]</code> is the ROAS in each (name, ROAS) pair.<pre>roas = {"Prospecting": 2.1, "Retargeting": 5.4, "Lookalike": 3.2}
+ranked = sorted(roas.items(), key=lambda item: item[1], reverse=True)
+print(ranked)
+<span class="o">[('Retargeting', 5.4), ('Lookalike', 3.2), ('Prospecting', 2.1)]</span></pre></div>
+<div class="rule"><span class="label">map</span><b>Apply one function to every item.</b> Handy for numbers that arrive from a CSV as text.<pre>clicks_csv = ["120", "95", "140"]
+print(list(map(int, clicks_csv)))
+<span class="o">[120, 95, 140]</span></pre></div>
+<div class="rule"><span class="label">try / except</span><b>A paused ad set has $0 spend.</b> Without the net, one row stops the whole report.<pre>def safe_roas(revenue, spend):
+    try:
+        return round(revenue / spend, 2)
+    except ZeroDivisionError:
+        return None
+
+print(safe_roas(1402.0, 350.50))
+<span class="o">4.0</span>
+print(safe_roas(0, 0))
+<span class="o">None</span></pre></div>
+<div class="rule"><span class="label">Errors</span><b>Most errors are a data problem you already know.</b> <div class="scroll"><table class="err">
+<tr><th>Error</th><th>Ad-data cause</th><th>Fix</th></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>ROAS with $0 spend</td><td>try / except, or check spend first</td></tr>
+<tr><td><code>ValueError</code></td><td><code>int("1,200")</code></td><td><code>.replace(",", "")</code> first</td></tr>
+<tr><td><code>TypeError</code></td><td><code>"1200" + 1</code></td><td><code>int("1200") + 1</code></td></tr>
+<tr><td><code>KeyError</code></td><td><code>campaign["ctr"]</code> isn't there</td><td><code>.get("ctr")</code></td></tr>
+<tr><td><code>IndexError</code></td><td><code>daily_clicks[7]</code> on 7 days</td><td>Last day is <code>[6]</code> or <code>[-1]</code></td></tr>
+<tr><td><code>NameError</code></td><td>Typo in a variable name</td><td>Check spelling, run the cell that defines it</td></tr>
+</table></div></div>
+<div class="rule upnext"><span class="label">Next up</span><b>"CPC for every day of the week, in one line, no loop."</b> That's NumPy, a library.</div>
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>One rule, every ad set.</b>
+<pre>def action(r):
+    if r &gt;= 4:
+        return "Scale"
+    elif r &gt;= 3:
+        return "Keep"
+    return "Review"
+
+for ad_set, r in roas.items():
+    print(f"{ad_set}: {action(r)}")
+<span class="o">Prospecting: Review</span>
+<span class="o">Retargeting: Scale</span>
+<span class="o">Lookalike: Keep</span></pre>
+<p>Three common slips: forgetting <code>return</code> (you get <code>None</code>), calling a function before running the cell that defines it (NameError), and a bare <code>except:</code> with no error type, which hides real bugs.</p>
+</div>
+
+<div class="btns"><a class="btn" href="python-5-libraries.html">Next: libraries</a><a class="btn ghost" href="python-3-decisions-loops.html">Back: decisions and loops</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>

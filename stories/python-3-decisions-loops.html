@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Python for ads: decisions and loops, explained with ad data | Lynn Truong</title>
+<meta name="description" content="Python if, for, while, break and continue explained with ad data: label ad sets as scale, keep or review, and flag weak days."/>
+<meta property="og:title" content="Python for ads: decisions and loops, explained with ad data | Lynn Truong"/>
+<meta property="og:description" content="Python if, for, while, break and continue explained with ad data: label ad sets as scale, keep or review, and flag weak days."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/site.css?v=bd5785f6"/>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark" aria-hidden="true">L.T</span><span>Lynn Truong<small class="slogan">Business Insights - What to solve - How to grow</small></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="links" id="menu" role="navigation" aria-label="Main"><a href="../index.html">Home</a><a href="../analytics.html">Client Analytics</a><a href="../content.html">Content Strategy</a><a href="../data.html" aria-current="page">AI &amp; Data Stories</a><a href="../index.html#contact">Contact</a></div>
+  
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="small"><a href="../data.html">All data stories</a> &nbsp; Python for ads, part 3 of 6</p><h1>Python for ads: decisions and loops, explained with ad data</h1><p class="lead">A report tells you what happened. Decisions and loops let Python act on it: label every ad set, flag every weak day, stop when the budget runs out. Same made-up Year-End Sale as <a href="python-2-collections.html">part 2</a>.</p></div></div>
+<section class="sheet" style="padding-top:28px"><div class="wrap">
+<div role="navigation" aria-label="Python for ads series"><ol class="parts"><li><a href="python-1-basics.html">1. The basics</a></li><li><a href="python-2-collections.html">2. Collections</a></li><li><a href="python-3-decisions-loops.html" aria-current="page">3. Decisions and loops</a></li><li><a href="python-4-functions-errors.html">4. Functions and errors</a></li><li><a href="python-5-libraries.html">5. Libraries</a></li><li><a href="python-6-debugging-testing.html">6. Debugging and testing</a></li></ol></div>
+<p class="note">All numbers and names are made-up examples for practice, not a real campaign.</p>
+<div class="pick">
+<h2>Which control statement do you need?</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th><code>if / elif / else</code></th><th><code>for</code></th><th><code>while</code></th><th><code>break / continue</code></th></tr>
+<tr><td>What it does</td><td>Picks one path</td><td>Repeats for each item</td><td>Repeats while a condition is true</td><td>Stops the loop / skips to the next item</td></tr>
+<tr><td>How many times</td><td>Once</td><td>Once per item</td><td>Until the condition turns false</td><td>Used inside a loop</td></tr>
+<tr><td>Ad example</td><td>Scale, keep or review an ad set</td><td>Check every day of the week</td><td>Spend until the budget runs out</td><td>Stop at the first strong day</td></tr>
+</table>
+</div>
+<div class="guide">
+<div>Choose between options? → <b>if / elif / else</b></div><div>Go through every item in a list or dictionary? → <b>for</b></div><div>Repeat, but don't know how many times? → <b>while</b></div><div>Build a new list from a rule in one line? → <b>list comprehension</b></div>
+</div>
+</div>
+
+<div class="rules">
+<div>
+<div class="rule"><span class="label">if / elif / else</span><b>Python checks from the top and runs the first true branch.</b> The colon ends the question; the 4-space indent is what runs.<pre>roas = 5.4
+if roas &gt;= 4:
+    print("Scale")
+elif roas &gt;= 3:
+    print("Keep")
+else:
+    print("Review")
+<span class="o">Scale</span></pre></div>
+<div class="rule"><span class="label">for</span><b>A for loop visits every item.</b> <code>range(7)</code> gives 0 to 6, one number per day.<pre>days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+daily_clicks = [120, 95, 140, 110, 130, 150, 160]
+for i in range(7):
+    if daily_clicks[i] &lt; 100:
+        print(days[i], daily_clicks[i], "clicks: check it")
+<span class="o">Tue 95 clicks: check it</span></pre></div>
+<div class="rule"><span class="label">while</span><b>Repeat until the condition turns false.</b> Change the variable inside the loop, or it never stops.<pre>budget = 1000
+daily_spend = 150
+day = 0
+while budget &gt;= daily_spend:
+    budget -= daily_spend
+    day += 1
+print(f"Budget lasts {day} days, ${budget} left")
+<span class="o">Budget lasts 6 days, $100 left</span></pre></div>
+</div>
+<div>
+<div class="rule"><span class="label">break</span><b>Stop at the first match.</b> No need to check the rest of the week.<pre><span class="c"># days and daily_clicks: from the "for" card</span>
+for i in range(7):
+    if daily_clicks[i] &gt; 140:
+        print("First day over 140 clicks:", days[i])
+        break
+<span class="o">First day over 140 clicks: Sat</span></pre></div>
+<div class="rule"><span class="label">continue</span><b>Skip this item, carry on with the next.</b> Here: weekday clicks only.<pre><span class="c"># days and daily_clicks: from the "for" card</span>
+weekday_clicks = 0
+for i in range(7):
+    if days[i] in ("Sat", "Sun"):
+        continue
+    weekday_clicks += daily_clicks[i]
+print(weekday_clicks)
+<span class="o">595</span><span class="c">  # clicks, Mon-Fri</span></pre></div>
+<div class="rule"><span class="label">Comprehension</span><b>A loop and a filter in one line.</b> Read it as: the day, for each day, if clicks are under 120.<pre><span class="c"># days and daily_clicks: from the "for" card</span>
+slow_days = [days[i] for i in range(7) if daily_clicks[i] &lt; 120]
+print(slow_days)
+<span class="o">['Tue', 'Thu']</span></pre></div>
+<div class="rule upnext"><span class="label">Next up</span><b>"Write the scale-keep-review rule once, use it for every client."</b> That's a function.</div>
+</div>
+</div>
+
+<div class="finish"><span class="label">Put together</span><b>Label every ad set, in one loop.</b>
+<pre>roas = {"Prospecting": 2.1, "Retargeting": 5.4, "Lookalike": 3.2}
+for ad_set, r in roas.items():
+    if r &gt;= 4:
+        action = "Scale"
+    elif r &gt;= 3:
+        action = "Keep"
+    else:
+        action = "Review"
+    print(f"{ad_set}: {r}x, {action}")
+<span class="o">Prospecting: 2.1x, Review</span>
+<span class="o">Retargeting: 5.4x, Scale</span>
+<span class="o">Lookalike: 3.2x, Keep</span></pre>
+<p>Three common slips: a missing colon after <code>if roas &gt;= 4</code> (SyntaxError), <code>range(7)</code> stops at 6, not 7, and a <code>while</code> whose variable never changes runs forever (stop it with the ■ button in Jupyter's toolbar).</p>
+</div>
+
+<div class="btns"><a class="btn" href="python-4-functions-errors.html">Next: functions and errors</a><a class="btn ghost" href="python-2-collections.html">Back: collections</a><a class="btn ghost" href="../data.html">More data stories</a></div>
+</div></section>
+</main>
+<div class="foot" role="contentinfo"><div class="wrap"><span>© 2026 Lynn Truong</span><span class="foot-line">Marketing &amp; Client Analytics | Meta Ads Performance | Power BI &amp; DAX | AI Quality &amp; Evaluation | Vietnam &amp; SEA | Applied AI &amp; Data Analytics</span><span><a href="https://wa.me/6590994678?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="https://www.linkedin.com/in/lynntruong-sg/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+<script src="../assets/site.js?v=12a64ee3"></script>
+</body>
+</html>
