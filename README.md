@@ -12,6 +12,7 @@ Live at https://lynntruong.github.io
 | `data/` | Data and Python files behind the stories |
 | `assets/site.css`, `assets/site.js` | Shared look, language toggle and charts |
 | `choir/` | Separate page for St Anthony Choir |
+| `stocks/` | Chip Stock Check. `stocks/data.js` holds every number and note, `stocks/index.html` is the design |
 
 ## Add a weekly story
 
@@ -25,3 +26,7 @@ To change a colour everywhere, edit the top of `assets/site.css`.
 ## When you change `assets/site.css` or `assets/site.js`
 
 Change the `?v=...` value after the file name in every page, including `stories/_template.html`. Browsers keep old copies of these files, and a new value makes them load the latest one.
+
+## When you update `stocks/`
+
+Change `stocks/data.js` only, then change the `?v=...` date after `data.js` in `stocks/index.html`. Never edit old rows in `LOG`.
