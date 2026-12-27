@@ -337,6 +337,11 @@ const SRC={
 ]
 }
 };
+const REV={
+"UMS":[271.22,372.39,299.91,242.12,251.06],
+"FRENCKEN":[767.07,786.11,742.86,794.33,865.12],
+"AEM":[565.46,870.49,481.28,380.41,399.34],
+"MMH":[82.46,67.02,57.89,65.21,75.52]};
 const LOG=[["24 Dec 2026","UMS","1.67","1.12","Wait","Starting point"],["24 Dec 2026","Frencken","1.64","1.38","Wait","Starting point"],["24 Dec 2026","AEM","4.60","4.28","Wait","Starting point. Average P/E is inflated"],["24 Dec 2026","Micro-Mechanics","2.32","2.25","Wait","Starting point"]];
 // ===== BEAR HISTORY DATA =====
 const L1="https://longbridge.com/news/302379476",L3="https://www.businesstoday.com.my/2026/11/08/ai-fears-send-singapore-stocks-into-a-tailspin/",L4="https://www.npr.org/2026/11/20/g-s1-154797/nasdaq-sp500-stock-market-ai-sink-negative",L5="https://247wallst.com/investing/2026/12/10/applied-materials-tumbles-8-as-a-broad-tech-selloff-deepens-leaving-the-chip-equipment-maker-down-19-in-a-month/";
