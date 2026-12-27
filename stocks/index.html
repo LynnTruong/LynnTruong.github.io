@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chip Stock Check</title>
+<title>Chip Stock Check | Lynn Truong</title>
+<meta name="author" content="Lynn Truong">
 <meta name="description" content="A rules-based check on chip stocks: verdict, buy signal, value range and evidence.">
 <style>
 :root{--bg:#f3f5f4;--card:#fff;--ink:#14211c;--mut:#5a6863;--line:#dce2df;--accent:#0b5d4e;--blue:#2368b8;--soft:#e8efec;--wait:#8a5200;--waitbg:#fdf0d8;--ok:#176b3a;--okbg:#e2f3e8;--no:#a92b22;--nobg:#fbe7e4;color-scheme:light dark}
@@ -31,7 +32,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}input[type=
 svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mut);font-size:12px;font-family:inherit}.read{min-height:22px;font-size:14px;font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-bottom:4px}.legend i{display:inline-block;width:18px;border-top:3px solid var(--blue);vertical-align:middle;margin-right:6px}.legend i.d{border-top:2px dashed var(--accent)}
 .result{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:8px}ul{margin:0;padding-left:20px}li{margin:5px 0}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;padding:4px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-footer.wrap{border-top:1px solid var(--line);padding-top:16px;padding-bottom:32px}[hidden]{display:none!important}
+#asof:empty{display:none}header h1{margin-bottom:12px}.ft{color:var(--ink);margin:0 0 8px}footer.wrap{border-top:1px solid var(--line);padding-top:16px;padding-bottom:32px}[hidden]{display:none!important}
 .find{position:relative;max-width:440px;margin-top:12px}.find input{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--card);color:var(--ink)}
 #hits{margin-top:6px}#hits .card{padding:12px 14px}.pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.pick button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:9px 14px;cursor:pointer;min-height:44px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;cursor:pointer}.row:last-child{border-bottom:0}.row:hover b{text-decoration:underline}.row b{display:block;font-size:17px}
@@ -44,14 +45,14 @@ footer.wrap{border-top:1px solid var(--line);padding-top:16px;padding-bottom:32p
 <header class="wrap"><h1>Chip Stock Check</h1><p class="mut" id="asof"></p><form class="find" id="find" role="search"><label for="fq">Find a stock</label><input id="fq" type="search" autocomplete="off" placeholder="Name or ticker, such as AEM"><div id="hits" aria-live="polite"></div></form></header>
 <nav aria-label="Views"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <main class="wrap" id="main"></main>
-<footer class="wrap mut">Analysis to support a personal decision. Not financial advice. The buy signal is on trial and is not proven on SGX stocks. This page does not update itself: every price shows its own date and source.</footer>
+<footer class="wrap mut"><p class="ft"><b>Lynn Truong</b> | Data Analyst<br><span id="upd"></span></p>Analysis to support a personal decision. Not financial advice. The buy signal is on trial and is not proven on SGX stocks. This page does not update itself: every price shows its own date and source.</footer>
 <script src="data.js?v=20261227e"></script>
 <script>
 const fd=(d,y)=>new Date(d+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",...(y?{year:"numeric"}:{}),timeZone:"UTC"}),LD=fd(LAST),LDY=fd(LAST,1),isBuy=(s,p,open)=>p<=rule(s)&&!open&&s.steady[0]&&s.safe[0],isA=s=>s.kind=="a",callOf=s=>isA(s)?"Analysis only":isBuy(s,s.price,s.flagOpen)?"Buy signal":"Wait",tc=s=>callOf(s)=="Buy signal"?"pass":"warn";let CU="S$";
 const $=s=>document.querySelector(s),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,S=n=>CU+n.toFixed(2),pct=n=>(n>0?"+":n<0?"−":"")+Math.abs(n*100).toFixed(0)+"%";
 const rule=s=>avg(s.eps)/100*avg(s.pe.filter(p=>p>0));
 const tag=(ok,t)=>`<span class="tag ${ok?"pass":"fail"}">${t||(ok?"Pass":"Fail")}</span>`;
-const age=Math.floor((Date.now()-Date.parse(ASOF))/864e5);$("#asof").innerHTML=`Rules-based check on chip stocks. Last checked ${fd(ASOF,1)}.`+(age>35?` <b style="color:var(--no)">This is ${age} days old, so prices and calls may be out of date.</b>`:"");
+const age=Math.floor((Date.now()-Date.parse(ASOF))/864e5);$("#upd").innerHTML=`Last updated: ${fd(ASOF,1)}<br>Prices: last close, ${LDY}`;$("#asof").innerHTML=""+(age>35?` <b style="color:var(--no)">This is ${age} days old, so prices and calls may be out of date.</b>`:"");
 const KEYS=Object.keys(STOCKS),views=[["ALL","All stocks"],["REPORT","Report"],["BEAR","Bear and trend"],["EVID","Evidence"],["LOG","Watch log"]];
 $("#tabs").innerHTML=views.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="main" data-k="${k}">${n}</button>`).join("");
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)};
