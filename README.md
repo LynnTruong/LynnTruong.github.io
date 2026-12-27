@@ -27,6 +27,10 @@ To change a colour everywhere, edit the top of `assets/site.css`.
 
 Change the `?v=...` value after the file name in every page, including `stories/_template.html`. Browsers keep old copies of these files, and a new value makes them load the latest one.
 
+## Check the choir page links
+
+`python3 choir/_check_links.py listing.json` compares every file on the choir page with a saved list of the choir's Drive folder. Add `--youtube` to check the YouTube links too. The top of the file says how to get the list. Never commit the list, because it holds email addresses.
+
 ## When you update `stocks/`
 
 Change `stocks/data.js` only, then change the `?v=...` date after `data.js` in `stocks/index.html`. Never edit old rows in `LOG`.
